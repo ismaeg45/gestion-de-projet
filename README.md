@@ -16,6 +16,18 @@ Client fictif : **AAJB volley-ball** (Association Amicale de la Jeunesse Blésoi
 
 Le reporting se fait après chaque séance, sur un document partagé : il compte dans la note.
 
+## Qui fait quoi
+
+| Qui | Quoi |
+|---|---|
+| Mohamed-Ismaïl El Ghouate | Gantt MindView (celui qu'on rendra) + reporting après chaque séance |
+| Enes Bas | Budget prévisionnel |
+| Robin Lescart | Cahier des charges |
+| Enes Yildiz | Texte de vulgarisation R106 (sans IA) |
+| Tout le monde | Réunion filmée en anglais et son script |
+
+Attention : le brief dit que **chacun fait son propre Gantt**, même si on n'en rend qu'un (« le planning choisi au final sera celui qui paraîtra le plus abouti »). Chacun prépare donc aussi le sien.
+
 ## Organisation du dépôt
 
 - `consignes/` : brief, grille d'évaluation, supports de cours
