@@ -28,8 +28,7 @@ Le logo en haut de cette page est le logo actuel du club, notre point de départ
 | Budget prévisionnel | Enes Bas | bientôt ici | en cours |
 | Texte de vulgarisation (R106) | Enes Yildiz | bientôt ici | en cours |
 | Réunion filmée en anglais et son script | toute l'équipe | bientôt ici | à tourner |
-| Frise des séances | toute l'équipe | [Ouvrir la frise](https://ismaeg45.github.io/gestion-de-projet/) | mise à jour après chaque séance |
-| Suivi de chaque séance (reporting) | Mohamed-Ismaïl El Ghouate | [Ouvrir le suivi](https://docs.google.com/spreadsheets/d/1MiL3uGf5RREwxo3WRIvmVHLrbKTZNofRErv662831v8/edit?usp=sharing) | rempli après chaque séance |
+| Frise de suivi des séances | Mohamed-Ismaïl El Ghouate | [Ouvrir la frise](https://ismaeg45.github.io/gestion-de-projet/) | mise à jour après chaque séance |
 
 ## Ce que nous rendons, et à qui
 
@@ -47,6 +46,6 @@ Robin a d'abord fait le moodboard : il fixe les couleurs et le style de tous nos
 
 Chacun fait aussi son propre planning de Gantt, comme le demande le sujet. Nous rendrons le plus abouti.
 
-Après chaque séance, nous notons dans le suivi ce que chacun a fait, les difficultés rencontrées et ce qu'il reste à faire.
+Après chaque séance, Mohamed-Ismaïl met à jour la frise de suivi : ce que chacun a fait, les difficultés rencontrées et ce qu'il reste à faire.
 
 Dernière mise à jour : jeudi 3 décembre 2026.
