@@ -26,7 +26,7 @@ Le logo en haut de cette page est le logo actuel du club, notre point de départ
 | Budget prévisionnel | Enes Bas | bientôt ici | en cours |
 | Texte de vulgarisation (R106) | Enes Yildiz | bientôt ici | en cours |
 | Réunion filmée en anglais et son script | toute l'équipe | bientôt ici | à tourner |
-| Suivi de chaque séance (reporting) | Mohamed-Ismaïl El Ghouate | bientôt ici | rempli après chaque séance |
+| Suivi de chaque séance (reporting) | Mohamed-Ismaïl El Ghouate | [Ouvrir le suivi](https://docs.google.com/spreadsheets/d/1MiL3uGf5RREwxo3WRIvmVHLrbKTZNofRErv662831v8/edit?usp=sharing) | rempli après chaque séance |
 
 ## Ce que nous rendons, et à qui
 
