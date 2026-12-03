@@ -25,7 +25,7 @@ Le logo en haut de cette page est le logo actuel du club, notre point de départ
 | Identité visuelle (moodboard) | Robin Lescart | [Ouvrir le moodboard](identite-visuelle/AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf) | terminé le 3 décembre |
 | Cahier des charges | Robin Lescart | [Ouvrir la version 1](cahier-des-charges/Cahier%20des%20charges%20V1%20-%203%20decembre%202026.pdf) | V1 le 3 décembre, version complète avant le 11 |
 | Planning de Gantt (MindView) | chacun le sien le 9 décembre, version finale par Mohamed-Ismaïl El Ghouate | bientôt ici | version finale avant le 15 décembre |
-| Budget prévisionnel | Enes Bas | bientôt ici | en cours |
+| Budget prévisionnel | Enes Bas | [Ouvrir la version provisoire](budget/Budget%20Provisoir%20%C3%A0%20finir%20-%20Gestion%20Projet.xlsx) | commencé le 3 décembre, v1 avant le 13 |
 | Texte de vulgarisation (R106) | Enes Yildiz | bientôt ici | en cours |
 | Script de la vidéo en anglais | Enes Yildiz | bientôt ici | en cours |
 | Réunion filmée en anglais | toute l'équipe | bientôt ici | à tourner |
