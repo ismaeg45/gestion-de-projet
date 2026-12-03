@@ -23,8 +23,8 @@ Le logo en haut de cette page est le logo actuel du club, notre point de départ
 | Document | Fait par | Lien | Où on en est |
 |---|---|---|---|
 | Identité visuelle (moodboard) | Robin Lescart | [Ouvrir le moodboard](AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf) | terminé le 3 décembre |
-| Cahier des charges | Robin Lescart | bientôt ici | en cours |
-| Planning de Gantt (MindView) | Mohamed-Ismaïl El Ghouate | bientôt ici | en cours |
+| Cahier des charges | Robin Lescart | [Ouvrir la version 1](cahier-des-charges/Cahier%20des%20charges%20V1%20-%203%20decembre%202026.pdf) | V1 le 3 décembre, version complète avant le 11 |
+| Planning de Gantt (MindView) | chacun le sien le 9 décembre, version finale par Mohamed-Ismaïl El Ghouate | bientôt ici | version finale avant le 15 décembre |
 | Budget prévisionnel | Enes Bas | bientôt ici | en cours |
 | Texte de vulgarisation (R106) | Enes Yildiz | bientôt ici | en cours |
 | Script de la vidéo en anglais | Enes Yildiz | bientôt ici | en cours |
@@ -47,7 +47,7 @@ Nos dates limites pour chaque travail, et la date de tournage de la réunion en 
 
 Robin a d'abord fait le moodboard : il fixe les couleurs et le style de tous nos documents, pour qu'ils se ressemblent.
 
-Chacun fait aussi son propre planning de Gantt, comme le demande le sujet. Nous rendrons le plus abouti.
+Chacun fait son propre planning de Gantt le 9 décembre, comme le demande le sujet. Mohamed-Ismaïl en tire ensuite la version finale, avant le 15 décembre.
 
 Après chaque séance, Mohamed-Ismaïl met à jour la frise de suivi : ce que chacun a fait, les difficultés rencontrées et ce qu'il reste à faire.
 

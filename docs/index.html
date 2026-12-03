@@ -243,7 +243,7 @@
   /* ====== Données : à mettre à jour après chaque séance ====== */
   const D = (j, m) => new Date(2026, m - 1, j);
   const MEMBRES = {
-    mi: { nom: 'Mohamed-Ismaïl', role: 'Gantt, suivi', c: '#0E1230' },
+    mi: { nom: 'Mohamed-Ismaïl', role: 'Gantt final, suivi', c: '#0E1230' },
     rl: { nom: 'Robin', role: 'DA, cahier des charges', c: '#2B3BD6' },
     eb: { nom: 'Enes B.', role: 'budget', c: '#FF5A1F', t: '#0E1230' },
     ey: { nom: 'Enes Y.', role: 'vulgarisation, script anglais', c: '#FFC72C', t: '#0E1230' },
@@ -253,7 +253,7 @@
     { id: 's48', d: D(25, 11), titre: 'S48', sous: 'lancement', etat: 'avenir', quand: 'Semaine du 23 novembre · TD R115',
       note: 'Liste des livrables et premier découpage du projet en quatre phases.' },
     { id: 'j3', d: D(3, 12), titre: '3 déc.', sous: 'TP cahier des charges', etat: 'fait', quand: 'Jeudi 3 décembre · TP R115',
-      fait: [['rl', 'Moodboard terminé : la DA de tous nos rendus'], ['rl', 'Refonte du logo du club commencée'], ['eq', 'Cahier des charges commencé']] },
+      fait: [['rl', 'Moodboard terminé : la DA de tous nos rendus'], ['rl', 'Refonte du logo du club commencée'], ['eq', 'Cahier des charges V1 : 7 pages, dans la DA du club']] },
     { id: 'j7', d: D(7, 12), titre: '7 déc.', sous: 'TD budget', etat: 'avenir', quand: 'Lundi 7 décembre · TD R115' },
     { id: 'j9', d: D(9, 12), titre: '9 déc.', sous: 'TP Gantt', etat: 'avenir', quand: 'Mercredi 9 décembre · TP R115' },
     { id: 'j15', d: D(15, 12), titre: '15 déc.', sous: 'TP budget', etat: 'avenir', quand: 'Mardi 15 décembre · TP R115' },
@@ -261,8 +261,9 @@
       note: 'Cahier des charges, Gantt et budget sur Celene. Réunion en anglais par mail. Texte de vulgarisation.' },
   ];
   const DOCS = [
-    { seance: 'j3', qui: 'rl', titre: 'Cahier des charges', badge: ['v1', ''], x: 170, y: 64, attente: 'bientôt en ligne',
-      texte: 'La version du 3 décembre sera ajoutée ici dès qu\'elle est déposée.' },
+    { seance: 'j3', qui: 'eq', titre: 'Cahier des charges', badge: ['v1', ''], x: 170, y: 64, img: 'images/apercu-cdc-v1.png',
+      lien: 'https://github.com/ismaeg45/gestion-de-projet/blob/main/cahier-des-charges/Cahier%20des%20charges%20V1%20-%203%20decembre%202026.pdf',
+      pages: [1,2,3,4,5,6,7].map(n => 'images/cdc-v1-' + n + '.png') },
     { seance: 'j3', qui: 'rl', titre: 'Moodboard', badge: ['terminé', ''], x: 395, y: 64, img: 'images/apercu-moodboard.png',
       lien: 'https://github.com/ismaeg45/gestion-de-projet/blob/main/AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf',
       pages: ['images/moodboard-1.png', 'images/moodboard-2.png', 'images/moodboard-3.png', 'images/moodboard-4.png'] },
@@ -276,7 +277,8 @@
     { nom: 'Nouveau logo', qui: 'rl', de: D(4, 12), a: D(8, 12) },
     { nom: 'Cahier des charges', qui: 'rl', de: D(4, 12), a: D(11, 12) },
     { nom: 'Budget, v1', qui: 'eb', de: D(7, 12), a: D(13, 12) },
-    { nom: 'Gantt (chacun le sien)', qui: 'eq', de: D(9, 12), a: D(13, 12) },
+    { nom: 'Gantt, chacun le sien', qui: 'eq', de: D(9, 12), a: D(9, 12) },
+    { nom: 'Gantt final, à partir des quatre', qui: 'mi', de: D(9, 12), a: D(14, 12) },
     { nom: 'Script de la vidéo en anglais', qui: 'ey', de: D(10, 12), a: D(14, 12) },
     { nom: 'Texte de vulgarisation', qui: 'ey', de: D(13, 12), a: D(17, 12) },
     { nom: 'Budget final', qui: 'eb', de: D(15, 12), a: D(16, 12) },
