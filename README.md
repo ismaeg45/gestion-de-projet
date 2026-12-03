@@ -8,6 +8,8 @@
 
 Ce dossier réunit tout le travail de notre équipe pour la SAÉ 106. Pour ouvrir un document, il suffit de cliquer sur son nom dans le tableau ci-dessous. Une fois le document ouvert, un bouton en haut à droite permet de le télécharger.
 
+**[Voir la frise de nos séances](https://ismaeg45.github.io/gestion-de-projet/)** : chaque séance, et les documents produits ce jour-là.
+
 ## Le projet
 
 Notre client est la section volley-ball de l'AAJB (Association Amicale de la Jeunesse Blésoise), affiliée à la Fédération française de volley-ball. Le club compte 150 adhérents et craint d'en perdre face aux autres clubs et aux salles de sport. Son site internet est dépassé : il ne répond plus aux usages actuels ni aux obligations légales.
@@ -26,6 +28,7 @@ Le logo en haut de cette page est le logo actuel du club, notre point de départ
 | Budget prévisionnel | Enes Bas | bientôt ici | en cours |
 | Texte de vulgarisation (R106) | Enes Yildiz | bientôt ici | en cours |
 | Réunion filmée en anglais et son script | toute l'équipe | bientôt ici | à tourner |
+| Frise des séances | toute l'équipe | [Ouvrir la frise](https://ismaeg45.github.io/gestion-de-projet/) | mise à jour après chaque séance |
 | Suivi de chaque séance (reporting) | Mohamed-Ismaïl El Ghouate | [Ouvrir le suivi](https://docs.google.com/spreadsheets/d/1MiL3uGf5RREwxo3WRIvmVHLrbKTZNofRErv662831v8/edit?usp=sharing) | rempli après chaque séance |
 
 ## Ce que nous rendons, et à qui
