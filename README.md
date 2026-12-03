@@ -20,9 +20,10 @@ Le reporting se fait après chaque séance, sur un document partagé : il compte
 
 | Qui | Quoi |
 |---|---|
+| Robin Lescart | **En premier :** identité visuelle et moodboard (rouge, bleu, blanc…), la DA commune à tous nos rendus |
 | Mohamed-Ismaïl El Ghouate | Gantt MindView (celui qu'on rendra) + reporting après chaque séance |
 | Enes Bas | Budget prévisionnel |
-| Robin Lescart | Cahier des charges |
+| Robin Lescart | Cahier des charges (avec la DA) |
 | Enes Yildiz | Texte de vulgarisation R106 (sans IA) |
 | Tout le monde | Réunion filmée en anglais et son script |
 
