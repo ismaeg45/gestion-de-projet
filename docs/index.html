@@ -350,7 +350,7 @@
       '<span class="badge ' + d.badge[1] + '">' + d.badge[0] + '</span>' +
       (d.attente ? '<span class="badge attente">' + d.attente + '</span>' : '') + '</span></div>');
     n.setAttribute('aria-label', 'Agrandir : ' + d.titre);
-    n.addEventListener('click', () => loupe({ titre: d.titre, sous: MEMBRES[d.qui].nom + ' · ' + d.badge[0], pages: d.pages, texte: d.texte, lien: d.lien }));
+    n.addEventListener('click', () => loupe({ titre: d.titre, sous: MEMBRES[d.qui].nom + ' · ' + d.badge[0], pages: d.pages, texte: d.texte, lien: d.lien, auteur: MEMBRES[d.qui].nom }));
     n.style.left = d.x + 'px'; n.style.top = d.y + 'px'; n.dataset.qui = d.qui; scene.appendChild(n);
     const cx = d.x + 98, haut = d.y < 247;
     const s = d.seance ? SEANCES.find(v => v.id === d.seance) : null;
@@ -430,9 +430,21 @@
     im.innerHTML = (o.pages || []).map((src, i) => '<img src="' + src + '" alt="' + o.titre + ', page ' + (i + 1) + '">').join('');
     im.querySelectorAll('img').forEach(i => i.addEventListener('click', () => i.classList.toggle('grand')));
     document.getElementById('loupe-texte').textContent = o.texte || '';
-    document.getElementById('loupe-pied').innerHTML = o.lien
-      ? '<a class="ouvrir" href="' + o.lien + '" target="_blank" rel="noopener">Ouvrir le document</a><small>Cliquez sur une page pour l\'agrandir.</small>'
-      : (o.pages && o.pages.length ? '<small>Cliquez sur l\'image pour l\'agrandir.</small>' : '');
+    const pied = document.getElementById('loupe-pied');
+    const aide = o.pages && o.pages.length ? '<small>Cliquez sur une page pour l\'agrandir.</small>' : '';
+    const bouton = '<a class="ouvrir" href="' + o.lien + '" target="_blank" rel="noopener">Ouvrir le document</a>';
+    pied.innerHTML = aide;
+    if (o.lien) {
+      // Le bouton n'apparaît que si le fichier est bien dans le dépôt.
+      const chemin = decodeURIComponent(o.lien.split('/blob/main/')[1] || '');
+      fetch('https://api.github.com/repos/ismaeg45/gestion-de-projet/contents/' + chemin.split('/').map(encodeURIComponent).join('/'))
+        .then(r => {
+          if (r.ok) pied.innerHTML = bouton + aide;
+          else if (r.status === 404) pied.innerHTML = '<small><b>Le PDF sera bientôt déposé par ' + (o.auteur || 'l\'équipe') + '.</b></small>' + aide;
+          else pied.innerHTML = bouton + aide;
+        })
+        .catch(() => { pied.innerHTML = bouton + aide; });
+    }
     dlg.showModal();
   }
   document.getElementById('loupe-fermer').addEventListener('click', () => dlg.close());
