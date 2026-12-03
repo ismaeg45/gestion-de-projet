@@ -11,55 +11,101 @@
 <style>
   :root{
     --rouge:#D3121C; --nuit:#0E1230; --craie:#FAF7F2; --royal:#2B3BD6;
-    --flamme:#FF5A1F; --ballon:#FFC72C; --sable:#EFE3CC; --gris:#6B6E80;
+    --flamme:#FF5A1F; --ballon:#FFC72C; --sable:#EFE3CC; --gris:#6B6E80; --texte:#2a2d45;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--craie);color:var(--nuit);font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+  body{background:var(--craie);color:var(--nuit);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  .titre{font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;line-height:.9;letter-spacing:-.005em;text-transform:uppercase}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .titre{font-weight:900;font-variation-settings:"wdth" 62;line-height:.9;text-transform:uppercase}
   .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge)}
+  .bande{height:8px;background:linear-gradient(90deg,var(--nuit),var(--royal) 30%,var(--rouge) 62%,var(--flamme) 84%,var(--ballon))}
 
-  header{max-width:1280px;margin:0 auto;padding:56px 48px 8px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:start}
+  header{max-width:1280px;margin:0 auto;padding:52px 48px 4px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:start}
   header img{width:84px;height:84px;display:block}
   header h1{font-size:64px;margin-top:8px}
-  header p{margin-top:12px;font-size:17px;line-height:1.45;max-width:640px;color:#2a2d45}
-  .legende{display:flex;flex-direction:column;gap:8px;font-size:14px;padding-bottom:6px}
-  .legende span{display:flex;align-items:center;gap:10px}
-  .pt{width:14px;height:14px;border-radius:50%;border:2px solid var(--nuit);background:var(--craie)}
+  header p{margin-top:12px;font-size:17px;line-height:1.45;max-width:660px;color:var(--texte)}
+  .legende{display:flex;flex-direction:column;gap:8px;font-size:14px;padding-top:6px}
+  .legende span{display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .pt{width:14px;height:14px;border-radius:50%;border:2px solid var(--nuit);background:var(--craie);flex:none}
   .pt.fait{background:var(--rouge);border-color:var(--rouge)}
-  .pt.rendu{background:var(--ballon);border-color:var(--nuit)}
+  .pt.rendu{background:var(--ballon)}
 
-  .scene{position:relative;max-width:1280px;height:560px;margin:24px auto 0}
-  .scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .noeud{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-  .noeud .rond{width:22px;height:22px;border-radius:50%;background:var(--craie);border:3px solid var(--nuit)}
+  .defile{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .toile{position:relative;width:1280px;margin:0 auto}
+  .scene{position:relative;height:510px;margin-top:20px}
+  .scene svg,.plages svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+  .noeud{position:absolute;top:277px;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+  .noeud .rond{width:22px;height:22px;border-radius:50%;background:var(--craie);border:3px solid var(--nuit);transition:transform .15s ease-out}
+  .noeud:hover .rond{transform:scale(1.15)}
   .noeud.fait .rond{width:34px;height:34px;background:var(--rouge);border-color:var(--rouge);box-shadow:0 0 0 6px var(--craie),0 0 0 8px var(--rouge)}
   .noeud.rendu .rond{width:30px;height:30px;background:var(--ballon)}
-  .date{position:absolute;top:calc(50% + 26px);left:50%;transform:translateX(-50%);white-space:nowrap}
-  .date b{display:block;font-weight:900;font-variation-settings:"wdth" 62;font-size:30px;line-height:1}
-  .date small{display:block;margin-top:4px;font-size:13px;color:var(--gris);max-width:150px;white-space:normal;line-height:1.3}
-  .noeud.fait .date b{color:var(--rouge);font-size:40px}
-  .date.gauche{left:auto;right:calc(50% + 4px);transform:none;text-align:right}
-  .date.gauche small{margin-left:auto}
-  .noeud.avenir .date b{color:var(--gris)}
+  .noeud[aria-pressed="true"] .rond{outline:3px solid var(--royal);outline-offset:6px}
+  .noeud:focus-visible{outline:3px solid var(--royal);outline-offset:2px}
+  .date{position:absolute;top:310px;transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none}
+  .date b{display:block;font-weight:900;font-variation-settings:"wdth" 62;font-size:30px;line-height:1;color:var(--gris)}
+  .date small{display:block;margin:4px auto 0;font-size:13px;color:var(--gris);max-width:150px;white-space:normal;line-height:1.3}
+  .date.fait b{color:var(--rouge);font-size:40px}
+  .date.rendu b{color:var(--nuit)}
+  .date.gauche{transform:translateX(calc(-100% - 6px));text-align:right}
+  .date.gauche small{margin-right:0}
 
-  .doc{position:absolute;width:220px;background:#fff;border:2px solid var(--nuit);text-decoration:none;display:grid;grid-template-columns:62px 1fr;transition:transform .15s ease-out, box-shadow .15s ease-out}
-  .doc:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--nuit)}
+  .doc{position:absolute;width:220px;background:#fff;border:2px solid var(--nuit);text-decoration:none;display:grid;grid-template-columns:62px 1fr;transition:transform .15s ease-out,box-shadow .15s ease-out}
+  a.doc:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--nuit)}
+  a.doc:focus-visible{outline:3px solid var(--royal);outline-offset:3px}
   .doc img{width:62px;height:100%;object-fit:cover;object-position:top;border-right:2px solid var(--nuit);background:var(--sable)}
   .doc div{padding:10px 12px}
   .doc strong{display:block;font-size:15px;line-height:1.2}
   .doc em{display:block;font-style:normal;margin-top:4px;font-size:12px;color:var(--gris)}
   .doc .etat{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;padding:3px 7px;background:var(--rouge);color:#fff}
   .doc.encours .etat{background:var(--flamme);color:var(--nuit)}
+  .doc.sansimg{grid-template-columns:1fr}
   .doc.fantome{border-style:dashed;background:transparent;grid-template-columns:1fr}
   .doc.fantome strong{color:var(--gris)}
   .doc.fantome .etat{background:transparent;color:var(--gris);border:1.5px dashed var(--gris)}
-  .doc.sansimg{grid-template-columns:1fr}
 
-  .doc:focus-visible,footer a:focus-visible{outline:3px solid var(--royal);outline-offset:3px}
-  .defile{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .defile .scene{min-width:1180px}
-  .glisser{display:none;max-width:1280px;margin:8px auto 0;padding:0 20px;font-size:13px;color:var(--gris)}
+  .volet{max-width:1180px;margin:8px auto 0;padding:0 48px}
+  .volet .cadre{border-top:3px solid var(--nuit);padding:22px 0 8px;display:grid;grid-template-columns:260px 1fr 1fr;gap:36px}
+  .volet h2{font-size:40px}
+  .volet .sous{margin-top:8px;font-size:14px;color:var(--gris)}
+  .volet h3{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+  .volet ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .volet li{font-size:15px;line-height:1.4;padding-left:14px;position:relative}
+  .volet li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:var(--rouge)}
+  .volet li b{font-weight:800}
+  .volet .vide{font-size:15px;color:var(--gris)}
+
+  .partie{max-width:1180px;margin:44px auto 0;padding:0 48px}
+  .partie h2{font-size:44px}
+  .partie p{margin-top:8px;font-size:15px;color:var(--texte);max-width:720px;line-height:1.45}
+  .plages{position:relative;margin-top:34px}
+  .plage{position:absolute;height:30px;display:flex;align-items:center;z-index:1}
+  .plage .barre{position:absolute;inset:0;background:#fff;border:2px solid var(--nuit)}
+  .plage .barre span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;white-space:nowrap}
+  .plage .nom{position:absolute;right:calc(100% + 10px);white-space:nowrap;text-align:right;font-size:14px;line-height:1.1;background:var(--craie);padding:2px 0 2px 6px}
+  .plage .nom b{font-weight:800}
+  .plage .nom em{font-style:normal;color:var(--gris);margin-left:6px}
+  .plage.fait .barre{background:var(--rouge);border-color:var(--rouge);color:#fff}
+  .plage.cle .barre{background:var(--ballon)}
+  .plage.encours .barre{border-color:var(--flamme);box-shadow:inset 0 0 0 2px var(--flamme)}
+  .jour{position:absolute;top:0;bottom:30px;width:0;border-left:2px dashed var(--rouge);z-index:0}
+  .jour span{position:absolute;top:-22px;left:-1px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--rouge);white-space:nowrap}
+  .graduation{position:absolute;bottom:4px;transform:translateX(-50%);font-size:12px;color:var(--gris);white-space:nowrap}
+
+  .liste-plages{display:none;list-style:none;margin:18px 20px 0;border-top:2px solid var(--nuit)}
+  .liste-plages li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #d9d4c8;font-size:15px}
+  .liste-plages li b{font-weight:800}
+  .liste-plages li em{font-style:normal;color:var(--gris);font-size:13px;grid-column:1}
+  .liste-plages li span{grid-row:1 / span 2;grid-column:2;align-self:center;font-size:13px;font-weight:800;padding:4px 8px;border:2px solid var(--nuit);white-space:nowrap}
+  .liste-plages li.fait span{background:var(--rouge);border-color:var(--rouge);color:#fff}
+  .liste-plages li.cle span{background:var(--ballon)}
+  .liste-plages li.encours span{border-color:var(--flamme)}
+  footer{max-width:1180px;margin:56px auto 0;padding:20px 48px 56px;border-top:1px solid #d9d4c8;display:flex;justify-content:space-between;gap:24px;font-size:14px;color:var(--texte)}
+  footer a{font-weight:700;color:var(--royal)}
+  footer a:focus-visible{outline:3px solid var(--royal);outline-offset:3px}
+  .glisser{display:none;margin:10px 20px 0;font-size:13px;color:var(--gris)}
+
   @media (max-width:860px){
     header{grid-template-columns:1fr;padding:36px 20px 4px;gap:16px}
     header img{width:64px;height:64px}
@@ -67,11 +113,14 @@
     header p{font-size:16px}
     .legende{flex-direction:row;flex-wrap:wrap;gap:16px}
     .glisser{display:block}
-    footer{flex-direction:column;align-items:flex-start;padding:0 20px 40px}
+    #defile2{display:none}
+    .liste-plages{display:block}
+    .ecran-large{display:none}
+    .volet,.partie{padding:0 20px}
+    .volet .cadre{grid-template-columns:1fr;gap:22px}
+    .partie h2{font-size:36px}
+    footer{flex-direction:column;padding:20px 20px 40px}
   }
-  footer{max-width:1280px;margin:8px auto 0;padding:0 48px 56px;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:14px;color:#2a2d45}
-  footer a{font-weight:700;color:var(--royal)}
-  .bande{height:8px;background:linear-gradient(90deg,var(--nuit),var(--royal) 30%,var(--rouge) 62%,var(--flamme) 84%,var(--ballon));}
 </style>
 </head>
 <body>
@@ -81,7 +130,7 @@
   <div>
     <div class="kicker">SAÉ 106 · Équipe 1, groupe TP A</div>
     <h1 class="titre">Notre saison, séance par séance</h1>
-    <p>Chaque point de la ligne est une séance. Autour, les documents produits ce jour-là : cliquez dessus pour les ouvrir. Les flèches en pointillé montrent comment un document évolue d'une séance à l'autre.</p>
+    <p>Chaque point de la ligne est une séance : cliquez dessus pour lire ce que chacun a fait. Autour, les documents produits ce jour-là, à ouvrir d'un clic. En bas, les échéances que nous nous sommes fixées.</p>
   </div>
   <div class="legende">
     <span><i class="pt fait"></i>séance faite</span>
@@ -91,67 +140,178 @@
 </header>
 
 <p class="glisser">Faites glisser la frise vers la gauche pour voir toutes les séances.</p>
-<div class="defile">
-<section class="scene" aria-label="Frise des séances">
-  <svg viewBox="0 0 1280 560" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <pattern id="maille" width="12" height="12" patternUnits="userSpaceOnUse">
-        <path d="M12 0H0V12" fill="none" stroke="#0E1230" stroke-opacity=".28" stroke-width="1"/>
-      </pattern>
-      <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-        <path d="M0 0L10 5L0 10z" fill="#6B6E80"/>
-      </marker>
-    </defs>
-    <!-- le filet : bande haute blanche + maille -->
-    <rect x="40" y="268" width="1200" height="24" fill="url(#maille)"/>
-    <rect x="40" y="262" width="1200" height="7" fill="#fff" stroke="#0E1230" stroke-width="2"/>
-    <line x1="40" y1="292" x2="1240" y2="292" stroke="#0E1230" stroke-width="1.5"/>
-    <!-- branches du 03/12 (x=420) -->
-    <path d="M420 265 C420 190 340 170 300 140" fill="none" stroke="#D3121C" stroke-width="3"/>
-    <path d="M420 265 C420 200 520 180 560 140" fill="none" stroke="#D3121C" stroke-width="3"/>
-    <path d="M432 296 C436 340 470 380 520 408" fill="none" stroke="#FF5A1F" stroke-width="3"/>
-    <!-- évolution du cahier des charges : v1 -> v2 -->
-    <path d="M300 72 C420 10 700 10 800 60" fill="none" stroke="#6B6E80" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#fl)"/>
-    <path d="M845 265 C845 200 830 170 820 140" fill="none" stroke="#6B6E80" stroke-width="2" stroke-dasharray="5 6"/>
-  </svg>
+<div class="defile" id="defile">
+  <div class="toile">
+    <section class="scene" id="scene" aria-label="Frise des séances">
+      <svg viewBox="0 0 1280 510" aria-hidden="true">
+        <defs>
+          <pattern id="maille" width="12" height="12" patternUnits="userSpaceOnUse">
+            <path d="M12 0H0V12" fill="none" stroke="#0E1230" stroke-opacity=".28" stroke-width="1"/>
+          </pattern>
+          <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#6B6E80"/>
+          </marker>
+        </defs>
+        <rect x="40" y="268" width="1200" height="24" fill="url(#maille)"/>
+        <rect x="40" y="262" width="1200" height="7" fill="#fff" stroke="#0E1230" stroke-width="2"/>
+        <line x1="40" y1="292" x2="1240" y2="292" stroke="#0E1230" stroke-width="1.5"/>
+        <!-- 3 déc. (x 455) : cahier des charges, moodboard, logo -->
+        <path d="M455 262 C455 195 380 170 345 142" fill="none" stroke="#D3121C" stroke-width="3"/>
+        <path d="M455 262 C455 200 540 175 585 142" fill="none" stroke="#D3121C" stroke-width="3"/>
+        <path d="M467 296 C470 345 505 385 545 408" fill="none" stroke="#FF5A1F" stroke-width="3"/>
+        <!-- cahier des charges : v1 -> version complète (11 déc., x 824) -->
+        <path d="M345 70 C470 8 760 8 852 58" fill="none" stroke="#6B6E80" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#fl)"/>
+        <path d="M824 262 C824 215 840 175 852 142" fill="none" stroke="#6B6E80" stroke-width="2" stroke-dasharray="5 6"/>
+      </svg>
 
-  <!-- noeuds : échelle du 24/11 (x=40) au 20/12 (x=1240) -->
-  <div class="noeud" style="left:calc(80/1280*100%);top:50%"><span class="rond"></span>
-    <span class="date"><b>S48</b><small>Lancement de la SAÉ</small></span></div>
-  <div class="noeud fait" style="left:calc(420/1280*100%);top:50%"><span class="rond"></span>
-    <span class="date gauche"><b>Jeu. 3 déc.</b><small>TP R115, cahier des charges</small></span></div>
-  <div class="noeud avenir" style="left:calc(605/1280*100%);top:50%"><span class="rond"></span>
-    <span class="date"><b>7 déc.</b><small>TD budget</small></span></div>
-  <div class="noeud avenir" style="left:calc(845/1280*100%);top:50%"><span class="rond"></span>
-    <span class="date"><b>9 déc.</b><small>TP Gantt</small></span></div>
-  <div class="noeud avenir" style="left:calc(1030/1280*100%);top:50%"><span class="rond"></span>
-    <span class="date"><b>15 déc.</b><small>TP budget</small></span></div>
-  <div class="noeud rendu" style="left:calc(1210/1280*100%);top:50%"><span class="rond"></span>
-    <span class="date"><b>20 déc.</b><small>Rendu final, 23 h</small></span></div>
-
-  <!-- documents du 03/12 -->
-  <div class="doc sansimg" style="left:calc(190/1280*100%);top:70px">
-    <div><strong>Cahier des charges</strong><em>version du 3 décembre, bientôt en ligne</em><span class="etat">v1</span></div></div>
-  <a class="doc" href="https://github.com/ismaeg45/gestion-de-projet/blob/main/AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf" target="_blank" rel="noopener" style="left:calc(450/1280*100%);top:70px">
-    <img src="images/apercu-moodboard.png" alt="">
-    <div><strong>Moodboard</strong><em>la DA de tous nos rendus</em><span class="etat">terminé</span></div></a>
-  <div class="doc encours sansimg" style="left:calc(470/1280*100%);top:408px">
-    <div><strong>Logo du club</strong><em>refonte commencée par Robin</em><span class="etat">en cours</span></div></div>
-  <!-- version suivante, à venir -->
-  <div class="doc fantome" style="left:calc(745/1280*100%);top:70px">
-    <div><strong>Cahier des charges</strong><em>version suivante</em><span class="etat">v2 à venir</span></div></div>
-</section>
+      <a class="doc sansimg" style="left:235px;top:70px" aria-disabled="true">
+        <div><strong>Cahier des charges</strong><em>version du 3 décembre, bientôt en ligne</em><span class="etat">v1</span></div></a>
+      <a class="doc" href="https://github.com/ismaeg45/gestion-de-projet/blob/main/AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf" target="_blank" rel="noopener" style="left:475px;top:70px">
+        <img src="images/apercu-moodboard.png" alt="">
+        <div><strong>Moodboard</strong><em>la DA de tous nos rendus</em><span class="etat">terminé</span></div></a>
+      <div class="doc encours sansimg" style="left:470px;top:410px">
+        <div><strong>Logo du club</strong><em>refonte commencée par Robin</em><span class="etat">en cours</span></div></div>
+      <div class="doc fantome" style="left:742px;top:70px">
+        <div><strong>Cahier des charges</strong><em>version complète, avant le 11 déc.</em><span class="etat">à venir</span></div></div>
+    </section>
+  </div>
 </div>
 
+<section class="volet" aria-live="polite">
+  <div class="cadre" id="volet"></div>
+</section>
+
+<section class="partie" aria-label="Échéances">
+  <div class="kicker">Nos échéances</div>
+  <h2 class="titre">Qui rend quoi, et quand</h2>
+  <p>Chaque barre est une plage de travail : elle commence quand on peut s'y mettre et finit à la date limite que nous nous sommes fixée. <span class="ecran-large">La ligne rouge marque la date du jour.</span></p>
+</section>
+<div class="defile" id="defile2">
+  <div class="toile">
+    <div class="plages" id="plages"></div>
+  </div>
+</div>
+
+<ol class="liste-plages" id="liste-plages"></ol>
+
 <footer>
-  <span>Tous nos documents sont aussi dans le <a href="https://github.com/ismaeg45/gestion-de-projet">dossier du projet</a>.</span>
+  <span>Tous nos documents sont aussi dans le <a href="https://github.com/ismaeg45/gestion-de-projet">dossier du projet</a>. Rendu final le dimanche 20 décembre 2026 à 23 h.</span>
   <span>Mis à jour le jeudi 3 décembre 2026</span>
 </footer>
+
 <script>
-  // Sur téléphone, la frise s'ouvre centrée sur la dernière séance faite.
-  addEventListener('load', function () {
-    var d = document.querySelector('.defile'), n = document.querySelector('.noeud.fait');
-    if (d && n && d.scrollWidth > d.clientWidth) d.scrollLeft = n.offsetLeft - d.clientWidth / 2;
+  // Échelle commune : 24 nov. 2026 (x 40) -> 20 déc. 2026 (x 1240)
+  const DEBUT = new Date(2026, 10, 24), JOURS = 26;
+  const X = d => 40 + (d - DEBUT) / 864e5 * 1200 / JOURS;
+  const D = (j, m) => new Date(2026, m - 1, j);
+
+  const SEANCES = [
+    { id: 's48', d: D(25, 11), titre: 'S48', libelle: 'Lancement de la SAÉ', etat: 'avenir',
+      date: 'Semaine du 23 novembre', fait: [], suite: [] , note: 'Séance de lancement avec Mme Viémon : liste des livrables et premier découpage du projet.' },
+    { id: 'j3', d: D(3, 12), titre: 'Jeu. 3 déc.', libelle: 'TP R115, cahier des charges', etat: 'fait', gauche: true,
+      date: 'Jeudi 3 décembre · TP R115 · Mme Viémon',
+      fait: ['<b>Robin</b> : moodboard terminé, il fixe la DA de tous nos rendus ; refonte du logo du club commencée.',
+             '<b>L\'équipe</b> : cahier des charges commencé.'],
+      suite: ['<b>Robin</b> : nouveau logo avant le 8 déc., cahier des charges complet avant le 11 déc.',
+              '<b>Enes Bas</b> : budget prévisionnel à partir du TD du 7 déc.',
+              '<b>Mohamed-Ismaïl</b> : planning de Gantt au TP du 9 déc.'] },
+    { id: 'j7', d: D(7, 12), titre: '7 déc.', libelle: 'TD budget', etat: 'avenir', date: 'Lundi 7 décembre · TD R115',
+      note: 'Théorie et exemple de budget prévisionnel. Enes Bas commence le budget.' },
+    { id: 'j9', d: D(9, 12), titre: '9 déc.', libelle: 'TP Gantt', etat: 'avenir', date: 'Mercredi 9 décembre · TP R115',
+      note: 'Rôles, liste des tâches par phase et planning de Gantt : chacun commence le sien.' },
+    { id: 'j15', d: D(15, 12), titre: '15 déc.', libelle: 'TP budget', etat: 'avenir', date: 'Mardi 15 décembre · TP R115',
+      note: 'Budget prévisionnel détaillé, puis tournage de la réunion en anglais entre le 15 et le 17.' },
+    { id: 'j20', d: D(20, 12), titre: '20 déc.', libelle: 'Rendu final, 23 h', etat: 'rendu', gauche: true, date: 'Dimanche 20 décembre, 23 h',
+      note: 'Cahier des charges, Gantt et budget sur Celene ; vidéo et script de la réunion par mail ; texte de vulgarisation.' },
+  ];
+
+  const PLAGES = [
+    { nom: 'Moodboard', qui: 'Robin', de: D(3, 12), a: D(3, 12), etat: 'fait', txt: 'fait' },
+    { nom: 'Nouveau logo du club', qui: 'Robin', de: D(4, 12), a: D(8, 12) },
+    { nom: 'Cahier des charges complet', qui: 'Robin', de: D(4, 12), a: D(11, 12) },
+    { nom: 'Budget prévisionnel, v1', qui: 'Enes Bas', de: D(7, 12), a: D(13, 12) },
+    { nom: 'Planning de Gantt, chacun le sien', qui: 'toute l\'équipe', de: D(9, 12), a: D(13, 12) },
+    { nom: 'Script de la réunion, chacun sa partie', qui: 'toute l\'équipe', de: D(10, 12), a: D(14, 12) },
+    { nom: 'Texte de vulgarisation', qui: 'Enes Yildiz', de: D(13, 12), a: D(17, 12) },
+    { nom: 'Budget finalisé', qui: 'Enes Bas', de: D(15, 12), a: D(16, 12) },
+    { nom: 'Tournage de la réunion en anglais', qui: 'toute l\'équipe', de: D(15, 12), a: D(17, 12), etat: 'cle' },
+    { nom: 'Cahier des charges final, en PDF', qui: 'Robin', de: D(14, 12), a: D(18, 12) },
+    { nom: 'Montage de la vidéo et envoi', qui: 'Mohamed-Ismaïl', de: D(17, 12), a: D(19, 12) },
+    { nom: 'Dépôts sur Celene et envois', qui: 'Mohamed-Ismaïl', de: D(19, 12), a: D(20, 12) },
+  ];
+
+  const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  const court = d => d.getDate() + (d.getDate() === 1 ? 'er' : '') + ' ' + MOIS[d.getMonth()];
+
+  // Séances
+  const scene = document.getElementById('scene');
+  SEANCES.forEach(s => {
+    const x = X(s.d);
+    const b = document.createElement('button');
+    b.className = 'noeud ' + s.etat; b.style.left = x + 'px';
+    b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Séance : ' + s.date);
+    b.innerHTML = '<span class="rond"></span>';
+    b.addEventListener('click', () => montrer(s.id));
+    s.bouton = b; scene.appendChild(b);
+    const l = document.createElement('span');
+    l.className = 'date ' + s.etat + (s.gauche ? ' gauche' : ''); l.style.left = x + 'px';
+    l.innerHTML = '<b>' + s.titre + '</b><small>' + s.libelle + '</small>';
+    scene.appendChild(l);
+  });
+
+  function montrer(id) {
+    const s = SEANCES.find(x => x.id === id);
+    SEANCES.forEach(x => x.bouton.setAttribute('aria-pressed', String(x.id === id)));
+    const liste = (titre, items, vide) => '<div><h3>' + titre + '</h3>' +
+      (items && items.length ? '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul>' : '<p class="vide">' + vide + '</p>') + '</div>';
+    document.getElementById('volet').innerHTML =
+      '<div><h2 class="titre">' + s.titre + '</h2><p class="sous">' + s.date + '</p></div>' +
+      (s.etat === 'fait'
+        ? liste('Ce que chacun a fait', s.fait, '') + liste('Prochaines étapes', s.suite, '')
+        : '<div style="grid-column:span 2"><h3>' + (s.etat === 'rendu' ? 'Ce que nous rendons' : 'Séance à venir') + '</h3><p class="vide">' + s.note + '</p></div>');
+  }
+  montrer('j3');
+
+  // Plages
+  const zone = document.getElementById('plages');
+  const H = 42, HAUT = 30;
+  zone.style.height = (HAUT + PLAGES.length * H + 40) + 'px';
+  // graduations des semaines
+  [D(30, 11), D(7, 12), D(14, 12), D(20, 12)].forEach(d => {
+    const g = document.createElement('span'); g.className = 'graduation';
+    g.style.left = X(d) + 'px'; g.textContent = court(d); zone.appendChild(g);
+  });
+  PLAGES.forEach((p, i) => {
+    const x1 = X(p.de), x2 = X(p.a) + 1200 / JOURS; // la plage inclut le dernier jour
+    const el = document.createElement('div');
+    const auj = new Date(); auj.setHours(0, 0, 0, 0);
+    const enCours = !p.etat && auj >= p.de && auj <= p.a;
+    el.className = 'plage ' + (p.etat || '') + (enCours ? ' encours' : '');
+    el.style.left = x1 + 'px'; el.style.width = (x2 - x1) + 'px'; el.style.top = (HAUT + i * H) + 'px';
+    const etiquette = p.txt || (p.de.getTime() === p.a.getTime() ? court(p.a) : (p.de.getMonth() === p.a.getMonth() ? p.de.getDate() + ' → ' + court(p.a) : court(p.de) + ' → ' + court(p.a)));
+    el.innerHTML = '<span class="nom"><b>' + p.nom + '</b><em>' + p.qui + '</em></span><span class="barre"><span>' + etiquette + '</span></span>';
+    zone.appendChild(el);
+    const li = document.createElement('li');
+    li.className = (p.etat || '') + (enCours ? ' encours' : '');
+    li.innerHTML = '<b>' + p.nom + '</b><em>' + p.qui + '</em><span>' + etiquette + '</span>';
+    document.getElementById('liste-plages').appendChild(li);
+  });
+  // ligne du jour
+  const auj = new Date(); auj.setHours(12, 0, 0, 0);
+  if (auj >= DEBUT && auj <= D(20, 12)) {
+    const j = document.createElement('div'); j.className = 'jour';
+    j.style.left = X(auj) + 'px'; j.innerHTML = '<span>aujourd\'hui</span>';
+    zone.appendChild(j);
+  }
+
+  // Sur téléphone : les deux frises défilent ensemble et s'ouvrent sur la dernière séance faite.
+  const d1 = document.getElementById('defile'), d2 = document.getElementById('defile2');
+  let sync = false;
+  [[d1, d2], [d2, d1]].forEach(([a, b]) => a.addEventListener('scroll', () => {
+    if (sync) { sync = false; return; } sync = true; b.scrollLeft = a.scrollLeft;
+  }));
+  addEventListener('load', () => {
+    if (d1.scrollWidth > d1.clientWidth) d1.scrollLeft = X(D(3, 12)) - d1.clientWidth / 2;
   });
 </script>
 </body>

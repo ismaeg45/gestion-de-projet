@@ -34,6 +34,8 @@ Le logo en haut de cette page est le logo actuel du club, notre point de départ
 
 Tout est rendu le dimanche 20 décembre 2026 à 23 h.
 
+Nos dates limites pour chaque travail, et la date de tournage de la réunion en anglais (entre le 15 et le 17 décembre), sont en bas de la [frise de suivi](https://ismaeg45.github.io/gestion-de-projet/), rubrique « Nos échéances ».
+
 | Matière | Enseignante | Ce que nous rendons | Comment |
 |---|---|---|---|
 | R115 Gestion de projet | Mme Viémon | le cahier des charges (PDF), le planning de Gantt (fichier MindView) et le budget prévisionnel (tableur Excel) | sur Celene |
