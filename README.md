@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/logo-aajb-actuel.png" alt="Logo actuel de l'AAJB volley-ball" width="180">
+  <img src="docs/images/logo.png" alt="Logo actuel de l'AAJB volley-ball" width="180">
 </p>
 
 # SAÉ 106 · AAJB volley-ball
