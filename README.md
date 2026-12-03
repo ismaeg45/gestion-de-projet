@@ -23,3 +23,5 @@ Robin a d'abord fait le moodboard : il fixe les couleurs et le style de tous nos
 Chacun fait aussi son propre planning de Gantt, comme le demande le sujet. Nous rendrons le plus abouti.
 
 Tout est rendu le dimanche 20 décembre 2026 à 23 h : sur Celene pour la gestion de projet, par mail pour l'anglais.
+
+Dernière mise à jour : jeudi 3 décembre 2026.
