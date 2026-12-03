@@ -253,7 +253,7 @@
     { id: 's48', d: D(25, 11), titre: 'S48', sous: 'lancement', etat: 'avenir', quand: 'Semaine du 23 novembre · TD R115',
       note: 'Liste des livrables et premier découpage du projet en quatre phases.' },
     { id: 'j3', d: D(3, 12), titre: '3 déc.', sous: 'TP cahier des charges', etat: 'fait', quand: 'Jeudi 3 décembre · TP R115',
-      fait: [['rl', 'Moodboard terminé : la DA de tous nos rendus'], ['rl', 'Refonte du logo du club commencée'], ['rl', 'Cahier des charges V1 : 7 pages, dans la DA du club']] },
+      fait: [['rl', 'Moodboard terminé : la DA de tous nos rendus'], ['rl', 'Refonte du logo du club commencée'], ['rl', 'Cahier des charges V1 : 7 pages, dans la DA du club'], ['eb', 'Budget prévisionnel commencé : main-d’œuvre et frais']] },
     { id: 'j7', d: D(7, 12), titre: '7 déc.', sous: 'TD budget', etat: 'avenir', quand: 'Lundi 7 décembre · TD R115' },
     { id: 'j9', d: D(9, 12), titre: '9 déc.', sous: 'TP Gantt', etat: 'avenir', quand: 'Mercredi 9 décembre · TP R115' },
     { id: 'j15', d: D(15, 12), titre: '15 déc.', sous: 'TP budget', etat: 'avenir', quand: 'Mardi 15 décembre · TP R115' },
@@ -267,6 +267,9 @@
     { seance: 'j3', qui: 'rl', titre: 'Moodboard', badge: ['terminé', ''], x: 395, y: 64, img: 'images/apercu-moodboard.png',
       lien: 'https://github.com/ismaeg45/gestion-de-projet/blob/main/identite-visuelle/AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf',
       pages: ['images/moodboard-1.png', 'images/moodboard-2.png', 'images/moodboard-3.png', 'images/moodboard-4.png'] },
+    { seance: 'j3', qui: 'eb', titre: 'Budget prévisionnel', badge: ['provisoire', 'cours'], x: 150, y: 356, img: 'images/apercu-budget.png',
+      lien: 'https://github.com/ismaeg45/gestion-de-projet/blob/main/budget/Budget%20Provisoir%20%C3%A0%20finir%20-%20Gestion%20Projet.xlsx', pages: ['images/budget-provisoire-1.png'],
+      texte: 'Première version : la main-d’œuvre de chaque membre et les frais du projet. Enes la complète d’ici le 13 décembre.' },
     { seance: 'j3', qui: 'rl', titre: 'Logo du club', badge: ['en cours', 'cours'], x: 395, y: 356,
       pages: ['images/logo.png'], texte: 'Le logo actuel du club. Robin prépare sa refonte : le nouveau logo s\'affichera ici, à côté de l\'ancien.' },
     { seance: null, qui: 'rl', titre: 'Cahier des charges complet', badge: ['avant le 11 déc.', 'attente'], x: 700, y: 64, fantome: true, cible: D(11, 12),
@@ -276,7 +279,7 @@
     { nom: 'Moodboard', qui: 'rl', de: D(3, 12), a: D(3, 12), fini: true },
     { nom: 'Nouveau logo', qui: 'rl', de: D(4, 12), a: D(8, 12) },
     { nom: 'Cahier des charges', qui: 'rl', de: D(4, 12), a: D(11, 12) },
-    { nom: 'Budget, v1', qui: 'eb', de: D(7, 12), a: D(13, 12) },
+    { nom: 'Budget, v1', qui: 'eb', de: D(3, 12), a: D(13, 12) },
     { nom: 'Gantt, chacun le sien', qui: 'eq', de: D(9, 12), a: D(9, 12) },
     { nom: 'Gantt final, à partir des quatre', qui: 'mi', de: D(9, 12), a: D(14, 12) },
     { nom: 'Script de la vidéo en anglais', qui: 'ey', de: D(10, 12), a: D(14, 12) },
@@ -357,7 +360,9 @@
     const sx = (s ? X(s.d) : X(d.cible)) + JOUR / 2;
     const y1 = haut ? d.y + 74 : d.y, y2 = haut ? 247 : 277;
     const p = document.createElementNS(NS, 'path');
-    p.setAttribute('d', 'M' + sx + ' ' + y2 + ' C' + sx + ' ' + (y2 + (haut ? -60 : 50)) + ' ' + cx + ' ' + (y1 + (haut ? 40 : -30)) + ' ' + cx + ' ' + y1);
+    p.setAttribute('d', haut
+      ? 'M' + sx + ' ' + y2 + ' C' + sx + ' ' + (y2 - 60) + ' ' + cx + ' ' + (y1 + 40) + ' ' + cx + ' ' + y1
+      : 'M' + (sx + (cx < sx ? -14 : 14)) + ' ' + (y2 - 10) + ' C' + (sx + (cx < sx ? -90 : 90)) + ' ' + (y2 - 4) + ' ' + cx + ' ' + (y1 - 50) + ' ' + cx + ' ' + y1);
     p.setAttribute('fill', 'none');
     p.setAttribute('stroke', d.fantome ? '#6B6E80' : (d.badge[1] === 'cours' ? '#FF5A1F' : '#D3121C'));
     p.setAttribute('stroke-width', d.fantome ? 2 : 3);
@@ -440,7 +445,7 @@
       fetch('https://api.github.com/repos/ismaeg45/gestion-de-projet/contents/' + chemin.split('/').map(encodeURIComponent).join('/'))
         .then(r => {
           if (r.ok) pied.innerHTML = bouton + aide;
-          else if (r.status === 404) pied.innerHTML = '<small><b>Le PDF sera bientôt déposé par ' + (o.auteur || 'l\'équipe') + '.</b></small>' + aide;
+          else if (r.status === 404) pied.innerHTML = '<small><b>Document bientôt déposé par ' + (o.auteur || 'l’équipe').replace(/\.$/, '') + '.</b></small>' + aide;
           else pied.innerHTML = bouton + aide;
         })
         .catch(() => { pied.innerHTML = bouton + aide; });
