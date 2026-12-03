@@ -27,7 +27,8 @@ Le logo en haut de cette page est le logo actuel du club, notre point de départ
 | Planning de Gantt (MindView) | Mohamed-Ismaïl El Ghouate | bientôt ici | en cours |
 | Budget prévisionnel | Enes Bas | bientôt ici | en cours |
 | Texte de vulgarisation (R106) | Enes Yildiz | bientôt ici | en cours |
-| Réunion filmée en anglais et son script | toute l'équipe | bientôt ici | à tourner |
+| Script de la vidéo en anglais | Enes Yildiz | bientôt ici | en cours |
+| Réunion filmée en anglais | toute l'équipe | bientôt ici | à tourner |
 | Frise de suivi des séances | Mohamed-Ismaïl El Ghouate | [Ouvrir la frise](https://ismaeg45.github.io/gestion-de-projet/) | mise à jour après chaque séance |
 
 ## Ce que nous rendons, et à qui
