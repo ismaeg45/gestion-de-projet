@@ -2,9 +2,10 @@
 
 Ce dossier contient le nouveau logo de l'AAJB (la version 3, « Canines »). Ce document explique les quatre versions étudiées et ce qui a été amélioré depuis le logo d'origine.
 
-| Logo d'origine | Nouveau logo |
-|:---:|:---:|
-| <img src="../docs/images/logo.png" width="220" alt="Logo d'origine"> | <img src="logo-fond-craie.png" width="220" alt="Nouveau logo, version Canines"> |
+| Origine | 1. Refonte | 2. Palette moodboard | 3. Canines | 4. Classique |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="../docs/images/logo.png" width="150" alt="Logo d'origine"> | <img src="apercus/1-refonte.svg" width="150" alt="Version 1, refonte"> | <img src="apercus/2-palette-moodboard.svg" width="150" alt="Version 2, palette moodboard"> | <img src="logo-fond-craie.png" width="150" alt="Version 3, canines"> | <img src="apercus/4-classique.svg" width="150" alt="Version 4, classique"> |
+| logo actuel du club | aperçu | aperçu | **fichiers dans ce dossier** | aperçu |
 
 ## Le logo d'origine
 
