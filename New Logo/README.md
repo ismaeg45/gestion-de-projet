@@ -1,11 +1,10 @@
 # Logo AAJB Blois Volleyball Club
 
-Ce dossier contient la refonte du logo de l'AAJB, du logo d'origine aux quatre versions proposées.
+Ce dossier contient le nouveau logo de l'AAJB (la version 3, « Canines »). Ce document explique les quatre versions étudiées et ce qui a été amélioré depuis le logo d'origine.
 
-| Origine | 1. Refonte | 2. Palette moodboard | 3. Canines | 4. Classique |
-|:---:|:---:|:---:|:---:|:---:|
-| <img src="logo-origine.png" width="150" alt="Logo d'origine"> | <img src="logo-principal.png" width="130" alt="Version 1"> | <img src="palette-moodboard/logo-principal.png" width="130" alt="Version 2"> | <img src="New%20Logo/logo-principal.png" width="130" alt="Version 3"> | <img src="version-classique/logo-classique.png" width="150" alt="Version 4"> |
-| `logo-origine.png` | racine du dossier | `palette-moodboard/` | `New Logo/` | `version-classique/` |
+| Logo d'origine | Nouveau logo |
+|:---:|:---:|
+| <img src="../docs/images/logo.png" width="220" alt="Logo d'origine"> | <img src="logo-fond-craie.png" width="220" alt="Nouveau logo, version Canines"> |
 
 ## Le logo d'origine
 
@@ -43,27 +42,21 @@ Il convient aussi au sport : ses piquants dressés évoquent la défense et la c
 
 ### 1. Refonte
 
-Fichiers à la racine du dossier.
-
 Le logo est entièrement redessiné, avec des couleurs très proches de l'origine. Le porc-épic regarde vers la droite, ses piquants partent vers l'arrière et donnent du mouvement. Les lettres penchées d'« AAJB » vont dans le même sens.
 
 ### 2. Palette moodboard
-
-Dossier `palette-moodboard/`.
 
 Même dessin que la version 1, avec les couleurs de la nouvelle direction artistique. On passe de deux à trois couleurs : corps bleu nuit, piquants rouges, ballon orange. Le ballon se détache donc mieux de la crinière.
 
 ### 3. Canines
 
-Dossier `New Logo/`.
+C'est la version déposée dans ce dossier.
 
 Mêmes couleurs que la version 2, mais la gueule est ouverte et montre les canines. Le logo est plus agressif et plus sportif. Dans les versions en une seule couleur, la gueule n'est pas coloriée.
 
 ### 4. Classique
 
-Dossier `version-classique/`.
-
-Le porc-épic de la version 2 est placé dans un écusson, comme un blason de club traditionnel. « AAJB » est en Rockwell Bold, une police à empattements, et le nom du club est sur un ruban rouge. Cette version existe en un seul format, avec le fichier InDesign modifiable.
+Le porc-épic de la version 2 est placé dans un écusson, comme un blason de club traditionnel. « AAJB » est en Rockwell Bold, une police à empattements, et le nom du club est sur un ruban rouge.
 
 ## Couleurs
 
@@ -78,20 +71,17 @@ La version 1 utilise seulement deux couleurs : marine `#0E2431` et orange `#E633
 
 ## Quel fichier utiliser ?
 
-Ces fichiers existent en SVG et en PNG dans les versions 1 à 3.
-
-| Besoin | Fichier |
-|---|---|
-| Usage général, fond clair | `logo-principal` |
-| En-tête de site, bannière | `logo-horizontal` |
-| En-tête sur fond foncé | `logo-horizontal-negatif` |
-| Photo de profil | `symbole-avatar-nuit` (version 1 : `symbole-avatar-marine`) |
-| Icône, très petite taille | `symbole` |
-| Impression en une couleur, tampon | `logo-monochrome` |
-| Carré sur fond foncé | `logo-fond-nuit` (version 1 : `logo-fond-marine`) |
-| Carré sur fond coloré | `logo-craie-fond-rouge` (version 1 : `logo-blanc-fond-orange`) |
-| Carré sur fond clair | `logo-fond-craie` (versions 2 et 3) |
-| Écusson, maillot, diplôme | `version-classique/logo-classique` |
+| Besoin | Fichier | Télécharger |
+|---|---|---|
+| Usage général, fond clair | `logo-principal` | [SVG](logo-principal.svg) · [PNG](logo-principal.png) |
+| En-tête de site, bannière | `logo-horizontal` | [SVG](logo-horizontal.svg) · [PNG](logo-horizontal.png) |
+| En-tête sur fond foncé | `logo-horizontal-negatif` | [SVG](logo-horizontal-negatif.svg) · [PNG](logo-horizontal-negatif.png) |
+| Photo de profil | `symbole-avatar-nuit` | [SVG](symbole-avatar-nuit.svg) · [PNG](symbole-avatar-nuit.png) |
+| Icône, très petite taille | `symbole` | [SVG](symbole.svg) · [PNG](symbole.png) |
+| Impression en une couleur, tampon | `logo-monochrome` | [SVG](logo-monochrome.svg) · [PNG](logo-monochrome.png) |
+| Carré sur fond foncé | `logo-fond-nuit` | [SVG](logo-fond-nuit.svg) · [PNG](logo-fond-nuit.png) |
+| Carré sur fond rouge | `logo-craie-fond-rouge` | [SVG](logo-craie-fond-rouge.svg) · [PNG](logo-craie-fond-rouge.png) |
+| Carré sur fond clair | `logo-fond-craie` | [SVG](logo-fond-craie.svg) · [PNG](logo-fond-craie.png) |
 
 **SVG ou PNG ?** Le SVG s'agrandit sans perte : à choisir pour le web et l'impression. Le PNG sert quand le SVG n'est pas accepté, par exemple sur les réseaux sociaux ou dans Word.
 
