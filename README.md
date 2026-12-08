@@ -1,8 +1,13 @@
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/images/logo.png" alt="Logo d'origine de l'AAJB volley-ball" width="160"></td>
+    <td align="center"><img src="docs/images/logo.png" alt="Logo d'origine de l'AAJB volley-ball" width="150"></td>
     <td align="center"><b>→</b></td>
-    <td align="center"><img src="logo/logo-principal.png" alt="Nouveau logo de l'AAJB volley-ball" width="140"></td>
+    <td align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="logo/logo-horizontal-negatif.png">
+        <img src="logo/logo-horizontal.png" alt="Nouveau logo de l'AAJB volley-ball" width="320">
+      </picture>
+    </td>
   </tr>
   <tr>
     <td align="center">avant</td>
@@ -32,7 +37,7 @@ En haut de cette page : à gauche le logo d'origine du club, à droite le nouvea
 | Document | Fait par | Lien | Où on en est |
 |---|---|---|---|
 | Identité visuelle (moodboard) | Robin Lescart | [Ouvrir le moodboard](identite-visuelle/AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf) | terminé le 3 décembre |
-| Nouveau logo | Robin Lescart | [Voir le logo et ses versions](logo/) | terminé le 8 décembre, version 3 « Canines » retenue |
+| Nouveau logo | Robin Lescart | [Voir les fichiers du logo](logo/) | terminé le 8 décembre, version 3 « Canines » retenue |
 | Cahier des charges | Robin Lescart | [Ouvrir la version 1](cahier-des-charges/Cahier%20des%20charges%20V1%20-%203%20decembre%202026.pdf) | V1 le 3 décembre, version complète avant le 11 |
 | Planning de Gantt (MindView) | chacun le sien le 9 décembre, version finale par Mohamed-Ismaïl El Ghouate | bientôt ici | version finale avant le 15 décembre |
 | Budget prévisionnel | Enes Bas | [Ouvrir la version provisoire](budget/Budget%20Provisoir%20%C3%A0%20finir%20-%20Gestion%20Projet.xlsx) | commencé le 3 décembre, v1 avant le 13 |

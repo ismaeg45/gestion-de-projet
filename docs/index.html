@@ -25,7 +25,7 @@
 
   /* En-tête */
   header{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:40px 0 28px;border-bottom:3px solid var(--nuit)}
-  header img{width:78px;height:78px;display:block}
+  header img{width:auto;height:72px;display:block}
   header .sur{font-size:13px;font-weight:700;color:var(--rouge)}
   header h1{font-size:52px;margin-top:6px}
   .chiffres{display:flex}
@@ -122,7 +122,7 @@
   .plage:hover .barre{box-shadow:3px 3px 0 var(--nuit)}
   .plage:focus-visible{outline:3px solid var(--royal);outline-offset:3px}
   .plage[aria-pressed="true"] .barre{box-shadow:0 0 0 3px var(--nuit)}
-  header .logo-btn{display:block;border-radius:50%}
+  header .logo-btn{display:block}
   header .logo-btn:hover img{transform:scale(1.06)}
   header img{transition:transform .2s}
 
@@ -147,7 +147,7 @@
   @media (max-width:880px){
     .page{padding:0 18px}
     header{grid-template-columns:auto 1fr;gap:16px;padding:28px 0 20px}
-    header img{width:56px;height:56px}
+    header img{width:auto;height:48px}
     header h1{font-size:36px}
     .chiffres{grid-column:1 / -1;justify-content:space-between}
     .chiffre{padding:0 12px}
@@ -275,7 +275,7 @@
       pages: ['images/logo.png'], texte: 'Le logo d’origine du club, point de départ de la refonte de Robin.' },
     { seance: null, qui: 'rl', titre: 'Nouveau logo', badge: ['terminé', ''], x: 612, y: 356, cible: D(8, 12), img: 'images/apercu-logo-v3.png',
       lien: 'https://github.com/ismaeg45/gestion-de-projet/tree/main/logo',
-      pages: ['images/logo.png', 'images/logo-v3-principal.png', 'images/logo-v3-horizontal.png', 'images/logo-v3-symbole.png', 'images/logo-v3-fond-nuit.png'],
+      pages: ['images/logo.png', 'images/logo-v3-horizontal.png', 'images/logo-v3-horizontal-negatif.png', 'images/logo-v3-principal.png', 'images/logo-v3-symbole.png'],
       texte: 'Version 3, « Canines », retenue par l’équipe. Le porc-épic, emblème de Louis XII au château de Blois, entoure le ballon. En premier, le logo d’origine pour comparer.' },
     { seance: null, qui: 'rl', titre: 'Cahier des charges complet', badge: ['avant le 11 déc.', 'attente'], x: 700, y: 64, fantome: true, cible: D(11, 12),
       texte: 'Version complète du cahier des charges, attendue avant le vendredi 11 décembre.' },
@@ -460,7 +460,7 @@
   document.getElementById('loupe-fermer').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   document.getElementById('logo-btn').addEventListener('click', () => loupe({ titre: 'Avant / après', sous: 'Robin · nouveau logo, version 3 « Canines »',
-    pages: ['images/logo.png', 'images/logo-v3-principal.png'], texte: 'À gauche, le logo d’origine du club. À droite, le nouveau logo retenu.',
+    pages: ['images/logo.png', 'images/logo-v3-horizontal.png'], texte: 'À gauche, le logo d’origine du club. À droite, le nouveau logo retenu.',
     lien: 'https://github.com/ismaeg45/gestion-de-projet/tree/main/logo', auteur: 'Robin' }));
 
   // Zoom de la frise
