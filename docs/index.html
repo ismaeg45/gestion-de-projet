@@ -175,7 +175,7 @@
 <div class="bande"></div>
 <div class="page">
   <header>
-    <button class="logo-btn" id="logo-btn" aria-label="Agrandir le logo du club"><img src="images/logo.png" alt="Logo de l'AAJB volley-ball"></button>
+    <button class="logo-btn" id="logo-btn" aria-label="Voir l’ancien et le nouveau logo du club"><img src="images/logo-v3-entete.png" alt="Nouveau logo de l’AAJB volley-ball"></button>
     <div>
       <div class="sur">SAÉ 106 · AAJB volley-ball · équipe 1, groupe TP A</div>
       <h1 class="cond">Notre saison,<br>séance par séance</h1>
@@ -226,7 +226,7 @@
   <section class="volet" id="volet" aria-live="polite"></section>
   <footer>
     <span>Tous nos documents : <a href="https://github.com/ismaeg45/gestion-de-projet">dossier du projet</a></span>
-    <span>Mis à jour le jeudi 3 décembre 2026</span>
+    <span>Mis à jour le mardi 8 décembre 2026</span>
   </footer>
 </div>
 
@@ -270,14 +270,18 @@
     { seance: 'j3', qui: 'eb', titre: 'Budget prévisionnel', badge: ['provisoire', 'cours'], x: 150, y: 356, img: 'images/apercu-budget.png',
       lien: 'https://github.com/ismaeg45/gestion-de-projet/blob/main/budget/Budget%20Provisoir%20%C3%A0%20finir%20-%20Gestion%20Projet.xlsx', pages: ['images/budget-provisoire-1.png'],
       texte: 'Première version : la main-d’œuvre de chaque membre et les frais du projet. Enes la complète d’ici le 13 décembre.' },
-    { seance: 'j3', qui: 'rl', titre: 'Logo du club', badge: ['en cours', 'cours'], x: 395, y: 356,
-      pages: ['images/logo.png'], texte: 'Le logo actuel du club. Robin prépare sa refonte : le nouveau logo s\'affichera ici, à côté de l\'ancien.' },
+    { seance: 'j3', qui: 'rl', titre: 'Logo du club', badge: ['refonte commencée', 'cours'], x: 395, y: 356,
+      pages: ['images/logo.png'], texte: 'Le logo d’origine du club, point de départ de la refonte de Robin.' },
+    { seance: null, qui: 'rl', titre: 'Nouveau logo', badge: ['terminé', ''], x: 612, y: 356, cible: D(8, 12), img: 'images/apercu-logo-v3.png',
+      lien: 'https://github.com/ismaeg45/gestion-de-projet/tree/main/logo',
+      pages: ['images/logo.png', 'images/logo-v3-principal.png', 'images/logo-v3-horizontal.png', 'images/logo-v3-symbole.png', 'images/logo-v3-fond-nuit.png'],
+      texte: 'Version 3, « Canines », retenue par l’équipe. Le porc-épic, emblème de Louis XII au château de Blois, entoure le ballon. En premier, le logo d’origine pour comparer.' },
     { seance: null, qui: 'rl', titre: 'Cahier des charges complet', badge: ['avant le 11 déc.', 'attente'], x: 700, y: 64, fantome: true, cible: D(11, 12),
       texte: 'Version complète du cahier des charges, attendue avant le vendredi 11 décembre.' },
   ];
   const PLAGES = [
     { nom: 'Moodboard', qui: 'rl', de: D(3, 12), a: D(3, 12), fini: true },
-    { nom: 'Nouveau logo', qui: 'rl', de: D(4, 12), a: D(8, 12) },
+    { nom: 'Nouveau logo', qui: 'rl', de: D(4, 12), a: D(8, 12), fini: true },
     { nom: 'Cahier des charges', qui: 'rl', de: D(4, 12), a: D(11, 12) },
     { nom: 'Budget, v1', qui: 'eb', de: D(3, 12), a: D(13, 12) },
     { nom: 'Gantt, chacun le sien', qui: 'eq', de: D(9, 12), a: D(9, 12) },
@@ -441,7 +445,7 @@
     pied.innerHTML = aide;
     if (o.lien) {
       // Le bouton n'apparaît que si le fichier est bien dans le dépôt.
-      const chemin = decodeURIComponent(o.lien.split('/blob/main/')[1] || '');
+      const chemin = decodeURIComponent(o.lien.split(/\/(?:blob|tree)\/main\//)[1] || '');
       fetch('https://api.github.com/repos/ismaeg45/gestion-de-projet/contents/' + chemin.split('/').map(encodeURIComponent).join('/'))
         .then(r => {
           if (r.ok) pied.innerHTML = bouton + aide;
@@ -454,8 +458,9 @@
   }
   document.getElementById('loupe-fermer').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  document.getElementById('logo-btn').addEventListener('click', () => loupe({ titre: 'Logo du club', sous: 'Logo actuel de l\'AAJB volley-ball',
-    pages: ['images/logo.png'], texte: 'Notre point de départ. Le nouveau logo de Robin viendra se placer à côté.' }));
+  document.getElementById('logo-btn').addEventListener('click', () => loupe({ titre: 'Avant / après', sous: 'Robin · nouveau logo, version 3 « Canines »',
+    pages: ['images/logo.png', 'images/logo-v3-principal.png'], texte: 'À gauche, le logo d’origine du club. À droite, le nouveau logo retenu.',
+    lien: 'https://github.com/ismaeg45/gestion-de-projet/tree/main/logo', auteur: 'Robin' }));
 
   // Zoom de la frise
   const toileZ = document.getElementById('toile'), zval = document.getElementById('z-val');

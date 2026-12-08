@@ -1,6 +1,15 @@
-<p align="center">
-  <img src="docs/images/logo.png" alt="Logo actuel de l'AAJB volley-ball" width="180">
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/images/logo.png" alt="Logo d'origine de l'AAJB volley-ball" width="160"></td>
+    <td align="center"><b>→</b></td>
+    <td align="center"><img src="logo/logo-principal.png" alt="Nouveau logo de l'AAJB volley-ball" width="140"></td>
+  </tr>
+  <tr>
+    <td align="center">avant</td>
+    <td></td>
+    <td align="center">après</td>
+  </tr>
+</table>
 
 # SAÉ 106 · AAJB volley-ball
 
@@ -16,13 +25,14 @@ Notre client est la section volley-ball de l'AAJB (Association Amicale de la Jeu
 
 Le président, Laurent Busteau, veut moderniser l'image du club pour attirer de nouveaux adhérents à la rentrée 2027. Il demande un nouveau site facile à modifier par les bénévoles, avec une page Agenda, ainsi qu'un logo, un modèle d'affiche et de flyer, des publications pour les réseaux sociaux et une courte vidéo de présentation.
 
-Le logo en haut de cette page est le logo actuel du club, notre point de départ. Le projet est fictif : il va du 24 novembre 2026 au 12 mars 2027 au plus tard, en quatre phases (analyse, conception, réalisation, fin de projet). Notre travail porte sur sa gestion : cahier des charges, planning, budget et suivi.
+En haut de cette page : à gauche le logo d'origine du club, à droite le nouveau logo dessiné par Robin. Le projet est fictif : il va du 24 novembre 2026 au 12 mars 2027 au plus tard, en quatre phases (analyse, conception, réalisation, fin de projet). Notre travail porte sur sa gestion : cahier des charges, planning, budget et suivi.
 
 ## Où trouver chaque document
 
 | Document | Fait par | Lien | Où on en est |
 |---|---|---|---|
 | Identité visuelle (moodboard) | Robin Lescart | [Ouvrir le moodboard](identite-visuelle/AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf) | terminé le 3 décembre |
+| Nouveau logo | Robin Lescart | [Voir le logo et ses versions](logo/) | terminé le 8 décembre, version 3 « Canines » retenue |
 | Cahier des charges | Robin Lescart | [Ouvrir la version 1](cahier-des-charges/Cahier%20des%20charges%20V1%20-%203%20decembre%202026.pdf) | V1 le 3 décembre, version complète avant le 11 |
 | Planning de Gantt (MindView) | chacun le sien le 9 décembre, version finale par Mohamed-Ismaïl El Ghouate | bientôt ici | version finale avant le 15 décembre |
 | Budget prévisionnel | Enes Bas | [Ouvrir la version provisoire](budget/Budget%20Provisoir%20%C3%A0%20finir%20-%20Gestion%20Projet.xlsx) | commencé le 3 décembre, v1 avant le 13 |
@@ -51,4 +61,4 @@ Chacun fait son propre planning de Gantt le 9 décembre, comme le demande le suj
 
 Après chaque séance, Mohamed-Ismaïl met à jour la frise de suivi : ce que chacun a fait, les difficultés rencontrées et ce qu'il reste à faire.
 
-Dernière mise à jour : jeudi 3 décembre 2026.
+Dernière mise à jour : mardi 8 décembre 2026.
