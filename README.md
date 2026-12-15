@@ -39,7 +39,7 @@ En haut de cette page : à gauche le logo d'origine du club, à droite le nouvea
 | Identité visuelle (moodboard) | Robin Lescart | [Ouvrir le moodboard](identite-visuelle/AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf) | terminé le 3 décembre |
 | Nouveau logo | Robin Lescart | [Voir le logo](logo/) | terminé le 8 décembre, version 3 « Canines » retenue |
 | Cahier des charges | Robin Lescart | [Ouvrir la version 1](cahier-des-charges/Cahier%20des%20charges%20V1%20-%203%20decembre%202026.pdf) | V1 le 3 décembre, version complète avant le 17, version finale calée sur le budget le 19 |
-| Planning de Gantt (MindView) | chacun le sien le 9 décembre, version finale par Mohamed-Ismaïl El Ghouate | bientôt ici | version finale le 19 décembre, calée sur le budget |
+| Planning de Gantt (MindView) | Mohamed-Ismaïl El Ghouate | bientôt ici | version finale le 19 décembre, calée sur le budget |
 | Budget prévisionnel | Enes Bas | [Ouvrir la version provisoire](budget/Budget%20Provisoir%20%C3%A0%20finir%20-%20Gestion%20Projet.xlsx) | commencé le 3 décembre, terminé le 17, corrigé le 18 |
 | Texte de vulgarisation (R106) | Enes Yildiz | bientôt ici | en cours |
 | Réunion filmée en anglais et son script | toute l'équipe | [Voir le script](reunion-anglais/R%C3%A9union%20film%C3%A9e%20en%20anglais%20-%20SAE%20106.docx) | script prêt, tournage le mercredi 16 décembre |
@@ -61,7 +61,7 @@ Nos dates limites pour chaque travail, et la date de tournage de la réunion en 
 
 Robin a d'abord fait le moodboard : il fixe les couleurs et le style de tous nos documents, pour qu'ils se ressemblent.
 
-Chacun fait son propre planning de Gantt le 9 décembre, comme le demande le sujet.
+Le sujet prévoyait un planning de Gantt par personne. Au TP du 9 décembre, Mme Viémon a validé notre façon de faire : chacun s'occupe de ses tâches, et Mohamed-Ismaïl fait le Gantt de l'équipe.
 
 Tout part ensuite du budget : Enes le termine le 17 décembre et nous le corrigeons le 18. Le Gantt final et le cahier des charges final reprennent ses tâches, ses dates et son montant, pour que les trois documents disent la même chose.
 

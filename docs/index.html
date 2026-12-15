@@ -69,6 +69,7 @@
   .etiq small{display:block;margin-top:3px;font-size:12px;color:var(--gris)}
   .etiq.fait b{color:var(--rouge);font-size:36px}
   .etiq.rendu b{color:var(--nuit)}
+  .etiq.serre b{font-size:24px}
 
   .doc{position:absolute;width:196px;background:#fff;border:2px solid var(--nuit);text-decoration:none;display:grid;grid-template-columns:54px 1fr;z-index:2;transition:transform .15s,box-shadow .15s,opacity .2s}
   a.doc:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--nuit)}
@@ -261,7 +262,8 @@
       fait: [['rl', 'Moodboard terminé : la DA de tous nos rendus'], ['rl', 'Refonte du logo du club commencée'], ['rl', 'Cahier des charges V1 : 7 pages, dans la DA du club'], ['eb', 'Budget prévisionnel commencé : main-d’œuvre et frais']] },
     { id: 'j7', d: D(7, 12), titre: '7 déc.', sous: 'TD budget', etat: 'fait', quand: 'Lundi 7 décembre · TD R115',
       fait: [['eq', 'Cours sur le budget étudié : coût de revient, charges directes et indirectes, devis'], ['eq', 'Exercice d’exemple commencé pour comprendre le calcul des coûts']] },
-    { id: 'j9', d: D(9, 12), titre: '9 déc.', sous: 'TP Gantt', etat: 'avenir', quand: 'Mercredi 9 décembre · TP R115' },
+    { id: 'j9', d: D(9, 12), titre: '9 déc.', sous: 'TP Gantt', etat: 'fait', quand: 'Mercredi 9 décembre · TP R115',
+      fait: [['eq', 'La prof valide notre répartition : chacun fait ses tâches, un seul Gantt pour l’équipe'], ['mi', 'Gantt de l’agence dans MindView : quatre phases, tâches reliées, qui fait quoi']] },
     { id: 'j15', d: D(15, 12), titre: '15 déc.', sous: 'TP budget', etat: 'fait', quand: 'Mardi 15 décembre · TP R115',
       fait: [['eq', 'Consigne de la prof : un budget autour de 10 000 €'], ['eb', 'Budget détaillé tâche par tâche : 23 tâches, qui fait quoi, frais'], ['eq', 'Script de la réunion en anglais terminé']] },
     { id: 'j20', d: D(20, 12), titre: '20 déc.', sous: 'rendu, 23 h', etat: 'rendu', quand: 'Dimanche 20 décembre, 23 h',
@@ -291,7 +293,6 @@
     { nom: 'Nouveau logo', qui: 'rl', de: D(4, 12), a: D(8, 12), fini: true },
     { nom: 'Budget prévisionnel', qui: 'eb', de: D(3, 12), a: D(17, 12) },
     { nom: 'Cahier des charges complet', qui: 'rl', de: D(4, 12), a: D(17, 12) },
-    { nom: 'Gantt, chacun le sien', qui: 'eq', de: D(9, 12), a: D(9, 12) },
     { nom: 'Script de la réunion en anglais', qui: 'eq', de: D(10, 12), a: D(15, 12), fini: true },
     { nom: 'Texte de vulgarisation', qui: 'ey', de: D(13, 12), a: D(17, 12) },
     { nom: 'Tournage en anglais', qui: 'eq', de: D(16, 12), a: D(16, 12), cle: true },
@@ -357,7 +358,8 @@
     const b = el('button', 'noeud ' + s.etat, '<span class="rond"></span>');
     b.style.left = x + 'px'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', s.quand);
     b.addEventListener('click', () => montrer(s.id)); s.bouton = b; scene.appendChild(b);
-    const e = el('span', 'etiq ' + s.etat, '<b class="cond">' + s.titre + '</b><small>' + s.sous + '</small>');
+    const serre = SEANCES.some(v => v !== s && Math.abs(v.d - s.d) <= 3 * 864e5);
+    const e = el('span', 'etiq ' + s.etat + (serre ? ' serre' : ''), '<b class="cond">' + s.titre + '</b><small>' + s.sous + '</small>');
     e.style.left = x + 'px'; scene.appendChild(e);
   });
 
