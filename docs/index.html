@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAÉ 106 · AAJB volley-ball · Notre suivi</title>
 <meta name="description" content="Suivi des séances et des échéances de la SAÉ 106, équipe 1 du groupe TP A, BUT MMI 1, IUT de Blois.">
+<link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
@@ -53,7 +54,7 @@
   .semaine:nth-child(odd){background:rgba(239,227,204,.45)}
   .axe{position:absolute;top:8px;font-size:12px;font-weight:700;color:var(--gris);white-space:nowrap}
   .auj{position:absolute;top:30px;bottom:24px;border-left:2px dashed rgba(211,18,28,.55);z-index:1;pointer-events:none}
-  .auj span{position:absolute;bottom:-24px;left:0;transform:translateX(-50%);font-size:11px;font-weight:800;color:#fff;background:var(--rouge);padding:2px 6px;white-space:nowrap}
+  .auj-tag{position:absolute;bottom:0;z-index:1;pointer-events:none;transform:translateX(-50%);font-size:11px;font-weight:800;color:#fff;background:var(--rouge);padding:2px 6px;white-space:nowrap}
 
   .scene{position:relative;height:450px}
   .scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -63,7 +64,7 @@
   .noeud.fait .rond{width:32px;height:32px;background:var(--rouge);border-color:var(--rouge);box-shadow:0 0 0 5px var(--craie),0 0 0 7px var(--rouge)}
   .noeud.rendu .rond{width:30px;height:30px;background:var(--ballon)}
   .noeud[aria-pressed="true"] .rond{transform:scale(1.15)}
-  .etiq{position:absolute;top:292px;transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none}
+  .etiq{position:absolute;top:292px;transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none;z-index:3}
   .etiq b{display:block;font-size:28px;color:var(--gris)}
   .etiq small{display:block;margin-top:3px;font-size:12px;color:var(--gris)}
   .etiq.fait b{color:var(--rouge);font-size:36px}
@@ -72,6 +73,7 @@
   .doc{position:absolute;width:196px;background:#fff;border:2px solid var(--nuit);text-decoration:none;display:grid;grid-template-columns:54px 1fr;z-index:2;transition:transform .15s,box-shadow .15s,opacity .2s}
   a.doc:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--nuit)}
   .doc img{width:54px;height:100%;object-fit:cover;object-position:top;border-right:2px solid var(--nuit);background:var(--sable)}
+  .doc img.entier{object-fit:contain;object-position:center;padding:6px;background:var(--craie)}
   .doc .corps{padding:9px 10px;display:flex;flex-direction:column;gap:6px}
   .doc strong{font-size:14px;line-height:1.15}
   .doc .bas{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -80,7 +82,7 @@
   .badge.cours{background:var(--flamme);color:var(--nuit)}
   .badge.attente{background:transparent;color:var(--gris);border:1.5px dashed var(--gris)}
   .doc.sansimg{grid-template-columns:1fr}
-  .doc.fantome{border-style:dashed;background:rgba(255,255,255,.4)}
+  .doc.fantome{border-style:dashed;background:#FCFBF8}
   .doc.fantome strong{color:var(--gris)}
   .estompe{opacity:.18}
 
@@ -91,6 +93,8 @@
   .plage .barre{position:absolute;inset:0;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;white-space:nowrap;color:var(--nuit)}
   .plage.fait .barre{background:var(--c);color:var(--t,#fff)}
   .plage.cle .barre{background:repeating-linear-gradient(135deg,var(--ballon) 0 8px,#ffd862 8px 16px);border-color:var(--nuit)}
+  .plage.court .barre{justify-content:flex-start}
+  .plage.court .barre i{position:absolute;left:calc(100% + 8px);font-style:normal;color:var(--nuit)}
   .plage.encours .barre{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
 
   /* Volet */
@@ -158,6 +162,7 @@
     .equipe{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .equipe > span{grid-column:1 / -1}
     .membre small{display:none}
+    .membre{text-align:left}
     .outils p{font-size:12px}
     .liste{display:block;list-style:none;margin-top:20px;border-top:3px solid var(--nuit)}
     .liste li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--trait);font-size:14px;font-weight:700;transition:opacity .2s}
@@ -226,7 +231,7 @@
   <section class="volet" id="volet" aria-live="polite"></section>
   <footer>
     <span>Tous nos documents : <a href="https://github.com/ismaeg45/gestion-de-projet">dossier du projet</a></span>
-    <span>Mis à jour le mardi 8 décembre 2026</span>
+    <span>Mis à jour le mardi 15 décembre 2026</span>
   </footer>
 </div>
 
@@ -263,10 +268,10 @@
       note: 'Cahier des charges, Gantt et budget sur Celene. Réunion en anglais par mail. Texte de vulgarisation.' },
   ];
   const DOCS = [
-    { seance: 'j3', qui: 'rl', titre: 'Cahier des charges', badge: ['v1', ''], x: 170, y: 64, img: 'images/apercu-cdc-v1.png',
+    { seance: 'j3', qui: 'rl', titre: 'Cahier des charges', badge: ['v1', ''], x: 150, y: 64, img: 'images/apercu-cdc-v1.png',
       lien: 'https://github.com/ismaeg45/gestion-de-projet/blob/main/cahier-des-charges/Cahier%20des%20charges%20V1%20-%203%20decembre%202026.pdf',
       pages: [1,2,3,4,5,6,7].map(n => 'images/cdc-v1-' + n + '.png') },
-    { seance: 'j3', qui: 'rl', titre: 'Moodboard', badge: ['terminé', ''], x: 395, y: 64, img: 'images/apercu-moodboard.png',
+    { seance: 'j3', qui: 'rl', titre: 'Moodboard', badge: ['terminé', ''], x: 368, y: 64, img: 'images/apercu-moodboard.png',
       lien: 'https://github.com/ismaeg45/gestion-de-projet/blob/main/identite-visuelle/AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf',
       pages: ['images/moodboard-1.png', 'images/moodboard-2.png', 'images/moodboard-3.png', 'images/moodboard-4.png'] },
     { seance: 'j3', qui: 'eb', titre: 'Budget prévisionnel', badge: ['provisoire', 'cours'], x: 150, y: 356, img: 'images/apercu-budget.png',
@@ -274,11 +279,11 @@
       texte: 'Première version : la main-d’œuvre de chaque membre et les frais du projet. Enes la complète d’ici le 13 décembre.' },
     { seance: 'j3', qui: 'rl', titre: 'Logo du club', badge: ['refonte commencée', 'cours'], x: 395, y: 356,
       pages: ['images/logo.png'], texte: 'Le logo d’origine du club, point de départ de la refonte de Robin.' },
-    { seance: null, qui: 'rl', titre: 'Nouveau logo', badge: ['terminé', ''], x: 612, y: 356, cible: D(8, 12), img: 'images/apercu-logo-v3.png',
+    { seance: null, qui: 'rl', titre: 'Nouveau logo', badge: ['terminé', ''], x: 586, y: 64, cible: D(8, 12), img: 'images/logo-v3-symbole.png', entier: true,
       lien: 'https://github.com/ismaeg45/gestion-de-projet/tree/main/logo',
       pages: ['images/logo.png', 'images/logo-v3-horizontal.png', 'images/logo-v3-horizontal-negatif.png', 'images/logo-v3-principal.png', 'images/logo-v3-symbole.png'],
       texte: 'Version 3, « Canines », retenue par l’équipe. Le porc-épic, emblème de Louis XII au château de Blois, entoure le ballon. En premier, le logo d’origine pour comparer.' },
-    { seance: null, qui: 'rl', titre: 'Cahier des charges complet', badge: ['avant le 11 déc.', 'attente'], x: 700, y: 64, fantome: true, cible: D(11, 12),
+    { seance: null, qui: 'rl', titre: 'Cahier des charges complet', badge: ['avant le 11 déc.', 'attente'], x: 812, y: 64, fantome: true, cible: D(11, 12),
       texte: 'Version complète du cahier des charges, attendue avant le vendredi 11 décembre.' },
   ];
   const PLAGES = [
@@ -336,7 +341,13 @@
     const a = el('span', 'axe', 'semaine du ' + court(d)); a.style.left = (X(d) + 8) + 'px'; toile.appendChild(a);
   });
   if (auj >= DEBUT && auj < FIN) {
-    const t = el('div', 'auj', '<span>aujourd\'hui</span>'); t.style.left = (X(auj) + JOUR / 2) + 'px'; toile.appendChild(t);
+    const t = el('div', 'auj'); t.style.left = (X(auj) + JOUR / 2) + 'px'; toile.appendChild(t);
+    const tag = el('span', 'auj-tag', 'aujourd\'hui'); tag.style.left = t.style.left; toile.appendChild(tag);
+    if (SEANCES.some(v => Math.abs(X(v.d) - X(auj)) < 2 * JOUR)) {
+      const sc = document.getElementById('scene'), h1 = sc.offsetTop + 282 - 30, h2 = sc.offsetTop + 346 - 30;
+      const m = 'linear-gradient(#000 0 ' + h1 + 'px, transparent ' + h1 + 'px ' + h2 + 'px, #000 ' + h2 + 'px)';
+      t.style.webkitMaskImage = m; t.style.maskImage = m;
+    }
   }
 
   // Séances
@@ -354,7 +365,7 @@
   const liens = document.getElementById('liens'), NS = 'http://www.w3.org/2000/svg';
   DOCS.forEach(d => {
     const n = el('button', 'doc' + (d.img ? '' : ' sansimg') + (d.fantome ? ' fantome' : ''),
-      (d.img ? '<img src="' + d.img + '" alt="">' : '') +
+      (d.img ? '<img src="' + d.img + '" alt=""' + (d.entier ? ' class="entier"' : '') + '>' : '') +
       '<div class="corps"><strong>' + d.titre + '</strong><span class="bas">' + ini(d.qui) +
       '<span class="badge ' + d.badge[1] + '">' + d.badge[0] + '</span>' +
       (d.attente ? '<span class="badge attente">' + d.attente + '</span>' : '') + '</span></div>');
@@ -377,7 +388,7 @@
   });
   // évolution du cahier des charges : v1 -> version complète
   const arc = document.createElementNS(NS, 'path');
-  arc.setAttribute('d', 'M268 62 C380 4 640 4 790 56'); arc.setAttribute('fill', 'none');
+  arc.setAttribute('d', 'M248 62 C420 30 760 30 900 60'); arc.setAttribute('fill', 'none');
   arc.setAttribute('stroke', '#6B6E80'); arc.setAttribute('stroke-width', '2'); arc.setAttribute('stroke-dasharray', '6 6');
   arc.setAttribute('marker-end', 'url(#fl)'); arc.dataset.qui = 'rl'; liens.appendChild(arc);
 
@@ -390,7 +401,8 @@
     const lib = p.fini ? 'fait' : (+p.de === +p.a ? court(p.a) : (p.de.getMonth() === p.a.getMonth() ? p.de.getDate() + ' → ' + court(p.a) : court(p.de) + ' → ' + court(p.a)));
     const etats = (p.fini ? ' fait' : '') + (p.cle ? ' cle' : '') + (encours ? ' encours' : '');
     const couleurs = '--c:' + m.c + (m.t ? ';--t:' + m.t : '');
-    const b = el('button', 'plage' + etats, '<span class="nom">' + p.nom + ini(p.qui) + '</span><span class="barre">' + lib + '</span>');
+    const court1 = (x2 - x1) < 64;
+    const b = el('button', 'plage' + etats + (court1 ? ' court' : ''), '<span class="nom">' + p.nom + ini(p.qui) + '</span><span class="barre">' + (court1 ? '<i>' + lib + '</i>' : lib) + '</span>');
     b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', p.nom + ', ' + MEMBRES[p.qui].nom + ', ' + lib);
     b.addEventListener('click', () => tache(p, b)); p.bouton = b;
     b.style.cssText = 'left:' + x1 + 'px;width:' + (x2 - x1) + 'px;top:' + (i * H + 6) + 'px;' + couleurs;
@@ -416,7 +428,8 @@
     }
     document.getElementById('volet').innerHTML = '<div><h2 class="cond">' + s.titre + '</h2><p class="quand">' + s.quand + '</p></div>' + corps;
   }
-  montrer('j3');
+  const derniere = SEANCES.filter(v => v.etat === 'fait').sort((a, b) => b.d - a.d)[0];
+  montrer(derniere.id);
 
   // Détail d'une échéance
   function tache(p) {
@@ -479,7 +492,7 @@
   // Sur téléphone : la frise s'ouvre sur la dernière séance faite.
   addEventListener('load', () => {
     const d = document.getElementById('defile');
-    if (d.scrollWidth > d.clientWidth) d.scrollLeft = X(D(3, 12)) - d.clientWidth / 2;
+    if (d.scrollWidth > d.clientWidth) d.scrollLeft = X(derniere.d) - d.clientWidth / 2;
   });
 </script>
 </body>
