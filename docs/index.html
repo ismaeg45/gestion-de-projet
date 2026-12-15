@@ -283,22 +283,22 @@
       lien: 'https://github.com/ismaeg45/gestion-de-projet/tree/main/logo',
       pages: ['images/logo.png', 'images/logo-v3-horizontal.png', 'images/logo-v3-horizontal-negatif.png', 'images/logo-v3-principal.png', 'images/logo-v3-symbole.png'],
       texte: 'Version 3, « Canines », retenue par l’équipe. Le porc-épic, emblème de Louis XII au château de Blois, entoure le ballon. En premier, le logo d’origine pour comparer.' },
-    { seance: null, qui: 'rl', titre: 'Cahier des charges complet', badge: ['avant le 11 déc.', 'attente'], x: 812, y: 64, fantome: true, cible: D(11, 12),
-      texte: 'Version complète du cahier des charges, attendue avant le vendredi 11 décembre.' },
+    { seance: null, qui: 'rl', titre: 'Cahier des charges complet', badge: ['avant le 17 déc.', 'attente'], x: 932, y: 64, fantome: true, cible: D(17, 12),
+      texte: 'Version complète du cahier des charges, attendue avant le jeudi 17 décembre. Le 18 et le 19, elle reprend le montant et les dates du budget.' },
   ];
   const PLAGES = [
     { nom: 'Moodboard', qui: 'rl', de: D(3, 12), a: D(3, 12), fini: true },
     { nom: 'Nouveau logo', qui: 'rl', de: D(4, 12), a: D(8, 12), fini: true },
-    { nom: 'Cahier des charges', qui: 'rl', de: D(4, 12), a: D(11, 12) },
-    { nom: 'Budget, v1', qui: 'eb', de: D(3, 12), a: D(13, 12) },
+    { nom: 'Budget prévisionnel', qui: 'eb', de: D(3, 12), a: D(17, 12) },
+    { nom: 'Cahier des charges complet', qui: 'rl', de: D(4, 12), a: D(17, 12) },
     { nom: 'Gantt, chacun le sien', qui: 'eq', de: D(9, 12), a: D(9, 12) },
-    { nom: 'Gantt final, à partir des quatre', qui: 'mi', de: D(9, 12), a: D(14, 12) },
     { nom: 'Script de la réunion en anglais', qui: 'eq', de: D(10, 12), a: D(15, 12), fini: true },
     { nom: 'Texte de vulgarisation', qui: 'ey', de: D(13, 12), a: D(17, 12) },
-    { nom: 'Budget final', qui: 'eb', de: D(15, 12), a: D(16, 12) },
     { nom: 'Tournage en anglais', qui: 'eq', de: D(16, 12), a: D(16, 12), cle: true },
-    { nom: 'Cahier des charges final', qui: 'rl', de: D(14, 12), a: D(18, 12) },
     { nom: 'Montage et envoi de la vidéo', qui: 'mi', de: D(17, 12), a: D(19, 12) },
+    { nom: 'Correction du budget', qui: 'mi', de: D(18, 12), a: D(18, 12) },
+    { nom: 'Gantt final, calé sur le budget', qui: 'mi', de: D(18, 12), a: D(19, 12) },
+    { nom: 'Cahier des charges final, calé sur le budget', qui: 'rl', de: D(18, 12), a: D(19, 12) },
     { nom: 'Dépôts et envois', qui: 'mi', de: D(19, 12), a: D(20, 12) },
   ];
   /* =========================================================== */
@@ -388,7 +388,7 @@
   });
   // évolution du cahier des charges : v1 -> version complète
   const arc = document.createElementNS(NS, 'path');
-  arc.setAttribute('d', 'M248 62 C420 30 760 30 900 60'); arc.setAttribute('fill', 'none');
+  arc.setAttribute('d', 'M248 62 C440 26 860 26 1012 60'); arc.setAttribute('fill', 'none');
   arc.setAttribute('stroke', '#6B6E80'); arc.setAttribute('stroke-width', '2'); arc.setAttribute('stroke-dasharray', '6 6');
   arc.setAttribute('marker-end', 'url(#fl)'); arc.dataset.qui = 'rl'; liens.appendChild(arc);
 
