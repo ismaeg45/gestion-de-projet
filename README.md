@@ -42,15 +42,14 @@ En haut de cette page : à gauche le logo d'origine du club, à droite le nouvea
 | Planning de Gantt (MindView) | chacun le sien le 9 décembre, version finale par Mohamed-Ismaïl El Ghouate | bientôt ici | version finale avant le 15 décembre |
 | Budget prévisionnel | Enes Bas | [Ouvrir la version provisoire](budget/Budget%20Provisoir%20%C3%A0%20finir%20-%20Gestion%20Projet.xlsx) | commencé le 3 décembre, v1 avant le 13 |
 | Texte de vulgarisation (R106) | Enes Yildiz | bientôt ici | en cours |
-| Script de la vidéo en anglais | Enes Yildiz | bientôt ici | en cours |
-| Réunion filmée en anglais | toute l'équipe | [Voir la préparation](reunion-anglais/R%C3%A9union%20film%C3%A9e%20en%20anglais%20-%20SAE%20106.docx) | à tourner du 15 au 17 décembre |
+| Réunion filmée en anglais et son script | toute l'équipe | [Voir le script](reunion-anglais/R%C3%A9union%20film%C3%A9e%20en%20anglais%20-%20SAE%20106.docx) | script prêt, tournage le mercredi 16 décembre |
 | Frise de suivi des séances | Mohamed-Ismaïl El Ghouate | [Ouvrir la frise](https://ismaeg45.github.io/gestion-de-projet/) | mise à jour après chaque séance |
 
 ## Ce que nous rendons, et à qui
 
 Tout est rendu le dimanche 20 décembre 2026 à 23 h.
 
-Nos dates limites pour chaque travail, et la date de tournage de la réunion en anglais (entre le 15 et le 17 décembre), sont en bas de la [frise de suivi](https://ismaeg45.github.io/gestion-de-projet/), rubrique « Nos échéances ».
+Nos dates limites pour chaque travail, et la date de tournage de la réunion en anglais (le mercredi 16 décembre), sont en bas de la [frise de suivi](https://ismaeg45.github.io/gestion-de-projet/), rubrique « Nos échéances ».
 
 | Matière | Enseignante | Ce que nous rendons | Comment |
 |---|---|---|---|
