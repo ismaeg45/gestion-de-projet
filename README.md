@@ -63,7 +63,7 @@ Robin a d'abord fait le moodboard : il fixe les couleurs et le style de tous nos
 
 Le sujet prévoyait un planning de Gantt par personne. Au TP du 9 décembre, Mme Viémon a validé notre façon de faire : chacun s'occupe de ses tâches, et Mohamed-Ismaïl fait le Gantt de l'équipe.
 
-Tout part ensuite du budget : Enes l'a terminé, puis le Gantt final et le cahier des charges final ont repris ses tâches, ses dates et son montant, pour que les trois documents disent la même chose.
+Tout part ensuite du budget : Enes l'a terminé, puis le Gantt final a repris ses tâches et ses heures. Le cahier des charges, écrit au nom du club, reprend l'enveloppe de 10 000 € HT et les grandes dates du Gantt.
 
 Après chaque séance, Mohamed-Ismaïl met à jour la frise de suivi : ce que chacun a fait, les difficultés rencontrées et ce qu'il reste à faire.
 
