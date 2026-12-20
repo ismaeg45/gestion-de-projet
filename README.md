@@ -39,9 +39,9 @@ En haut de cette page : à gauche le logo d'origine du club, à droite le nouvea
 | Identité visuelle (moodboard) | Robin Lescart | [Ouvrir le moodboard](identite-visuelle/AAJB%20Volley%20Blois%20%C2%B7%20MoodBoard.pdf) | terminé le 3 décembre |
 | Nouveau logo | Robin Lescart | [Voir le logo](logo/) | terminé le 8 décembre, version 3 « Canines » retenue |
 | Cahier des charges | Robin Lescart | [Ouvrir la version 2](Cahier%20des%20charges%20V2%20-%2016%20decembre%202026.pdf) · [la version 1](cahier-des-charges/Cahier%20des%20charges%20V1%20-%203%20decembre%202026.pdf) | V1 le 3 décembre, V2 le 16, version finale calée sur le budget le 20 |
-| Planning de Gantt (MindView) | Mohamed-Ismaïl El Ghouate | bientôt ici | terminé le 20 décembre, calé sur le budget |
-| Budget prévisionnel | Enes Bas | [Ouvrir la version provisoire](budget/Budget%20Provisoir%20%C3%A0%20finir%20-%20Gestion%20Projet.xlsx) | commencé le 3 décembre, terminé le 20 |
-| Texte de vulgarisation (R106) | Enes Yildiz | bientôt ici | terminé le 20 décembre |
+| Planning de Gantt (MindView) | Mohamed-Ismaïl El Ghouate | [Télécharger le fichier MindView](planning/Gantt%20AAJB%20-%20EL%20GHOUATE%2C%20BAS%2C%20LESCART%2C%20YILDIZ.mvdx) · [voir une capture](docs/images/gantt-final.png) | terminé le 20 décembre, calé sur le budget |
+| Budget prévisionnel | Enes Bas | [Ouvrir la version finale](budget/Budget%20AAJB%20-%20BAS%2C%20YILDIZ%2C%20EL%20GHOUATE%2C%20LESCART.xlsx) · [la version provisoire](budget/Budget%20Provisoir%20%C3%A0%20finir%20-%20Gestion%20Projet.xlsx) | commencé le 3 décembre, terminé le 20 : 9 934,80 € HT avec la marge de 20 % |
+| Texte de vulgarisation (R106) | Enes Yildiz | [Ouvrir le texte](vulgarisation/SAE106_Vulgarisation_YILDIZ_BAS_LESCART_EL%20GHOUATE_groupe%20A.pdf) | terminé le 20 décembre |
 | Réunion filmée en anglais et son script | toute l'équipe | [Voir le script](reunion-anglais/R%C3%A9union%20film%C3%A9e%20en%20anglais%20-%20SAE%20106.docx) | tournée le 16 décembre, montée le 19 (15 min 49) |
 | Frise de suivi des séances | Mohamed-Ismaïl El Ghouate | [Ouvrir la frise](https://ismaeg45.github.io/gestion-de-projet/) | à jour jusqu'au rendu du 20 décembre |
 
