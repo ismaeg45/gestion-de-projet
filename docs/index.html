@@ -294,9 +294,13 @@
       lien: 'https://github.com/ismaeg45/gestion-de-projet/tree/main/logo',
       pages: ['images/logo.png', 'images/logo-v3-horizontal.png', 'images/logo-v3-horizontal-negatif.png', 'images/logo-v3-principal.png', 'images/logo-v3-symbole.png'],
       texte: 'Version 3, « Canines », retenue par l’équipe. Le porc-épic, emblème de Louis XII au château de Blois, entoure le ballon. En premier, le logo d’origine pour comparer.' },
-    { seance: 'j16', qui: 'rl', titre: 'Cahier des charges', badge: ['v2', ''], x: 860, y: 64, img: 'images/apercu-cdc-v2.png',
+    { seance: 'j16', qui: 'rl', titre: 'Cahier des charges', badge: ['v2', ''], x: 800, y: 64, img: 'images/apercu-cdc-v2.png',
       lien: 'https://github.com/ismaeg45/gestion-de-projet/blob/main/Cahier%20des%20charges%20V2%20-%2016%20decembre%202026.pdf',
       pages: Array.from({ length: 26 }, (_, i) => 'images/cdc-v2-' + (i + 1) + '.png') },
+    { seance: 'j20', qui: 'rl', titre: 'Cahier des charges', badge: ['final', ''], x: 1012, y: 64, img: 'images/apercu-cdc-final.png',
+      lien: 'https://github.com/ismaeg45/gestion-de-projet/blob/main/cahier-des-charges/Cahier%20des%20charges%20AAJB%20-%20version%20finale.pdf',
+      pages: Array.from({ length: 10 }, (_, i) => 'images/cdc-final-' + (i + 1) + '.png'),
+      texte: 'La version rendue : écrite par le club pour les agences, avec les phrases du club lui-même sur ses valeurs, le travail demandé, le budget et les grandes dates.' },
     { seance: 'j19', qui: 'mi', titre: 'Réunion en anglais', badge: ['montée', ''], x: 790, y: 356, img: 'images/apercu-reunion.jpg',
       lien: 'https://github.com/ismaeg45/gestion-de-projet/tree/main/reunion-anglais',
       pages: ['images/reunion-2.jpg', 'images/reunion-150.jpg', 'images/reunion-705.jpg'],
@@ -410,7 +414,7 @@
   });
   // évolution du cahier des charges : v1 -> version complète
   const arc = document.createElementNS(NS, 'path');
-  arc.setAttribute('d', 'M248 62 C440 26 860 26 1012 60'); arc.setAttribute('fill', 'none');
+  arc.setAttribute('d', 'M248 62 C440 26 800 26 952 60'); arc.setAttribute('fill', 'none');
   arc.setAttribute('stroke', '#6B6E80'); arc.setAttribute('stroke-width', '2'); arc.setAttribute('stroke-dasharray', '6 6');
   arc.setAttribute('marker-end', 'url(#fl)'); arc.dataset.qui = 'rl'; liens.appendChild(arc);
 
